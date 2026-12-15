@@ -1,0 +1,5610 @@
+{
+  "meta": {
+    "topic_id": "study",
+    "article": "Study",
+    "run_utc": "2026-12-14T09:48:42Z",
+    "elapsed_sec": 186.8,
+    "imgt_hla_version": "3.66.0"
+  },
+  "hed_algorithm_validation": {
+    "chowell_n_matched": 314,
+    "pearson_r": 0.99748,
+    "spearman_rho": 0.99594,
+    "mad": 0.1183,
+    "msk_cohort_hed_mean": 6.435,
+    "msk_cohort_hed_sd": 2.007,
+    "msk_cohort_hed_median": 6.681,
+    "msk_cohort_hed_q75": 7.84
+  },
+  "cohort_flow": {
+    "msk50k_patients": 48179,
+    "msk_chord_patients": 24950,
+    "exact_linked_patients": 19567,
+    "linked_with_systemic_tx_raw": 17111,
+    "final_left_truncated_systemic_cohort": 11095,
+    "patient_trial_rows": 18652,
+    "ici_n": 1465,
+    "non_ici_n": 10185,
+    "ici_rows": 1465,
+    "non_ici_rows": 17187,
+    "line1_rows": 5288,
+    "line2_rows": 7335,
+    "line3_rows": 6029,
+    "nsclc_patients": 3346,
+    "nsclc_ici_rows": 1289,
+    "ici_deaths": 1007,
+    "non_ici_deaths": 5327,
+    "total_deaths": 5953,
+    "pre_sequenced_zero_delay_n": 11095,
+    "germline_hla_evaluable_n": 10256,
+    "germline_hla_homozygous_n": 2191,
+    "germline_hla_homozygous_pct": 21.36,
+    "somatic_hla_loh_evaluable_n": 9120,
+    "somatic_hla_loh_any_n": 3054,
+    "somatic_hla_loh_any_pct": 33.49,
+    "somatic_hla_loh_ge2_n": 1847,
+    "focal_hla_loh_n": 1331,
+    "arm6p_loss_n": 1412,
+    "arm6p_loss_pct": 14.94,
+    "cancer_counts": {
+      "Non-Small Cell Lung Cancer": 3346,
+      "Breast Cancer": 2683,
+      "Colorectal Cancer": 2481,
+      "Pancreatic Cancer": 1377,
+      "Prostate Cancer": 1208
+    },
+    "cancer_ici_counts": {
+      "Non-Small Cell Lung Cancer": 1289,
+      "Colorectal Cancer": 94,
+      "Breast Cancer": 40,
+      "Pancreatic Cancer": 23,
+      "Prostate Cancer": 19
+    },
+    "ancestry_counts": {
+      "nonASJ-EUR": 6416,
+      "ASJ-EUR": 1783,
+      "ADMIX_OTHER": 1292,
+      "EAS": 712,
+      "AFR": 620,
+      "SAS": 200,
+      "Unknown": 44,
+      "NAM": 28
+    },
+    "n_excluded_post_treatment_specimen_rows": 19806,
+    "n_excluded_died_in_landmark_rows": 422
+  },
+  "design": {
+    "estimand": "Ratio of OS hazard ratios for the biomarker, comparing an ICI-containing regimen with a non-ICI antineoplastic systemic regimen",
+    "time_zero": "28-day landmark after the start of an ICI-naive line-1, line-2, or line-3 antineoplastic systemic regimen",
+    "exposure_rule": "ICI if any PD-1/PD-L1/CTLA-4 agent starts within 28 days of regimen start; oral and parenteral antineoplastic therapies retained, supportive bone-modifying bisphosphonates and topical creams excluded; once exposed to ICI, patients do not re-enter subsequent trials",
+    "specimen_rule": "Sequencing date of the linked specimen on or before regimen start; LOHHLA and FACETS taken from that specimen only",
+    "weights": "Unclipped cancer- and line-specific overlap (ATO) weights (L2 C=10.0); aneuploidy covariates omitted from weights when omitted from the outcome model",
+    "variance": "Cluster-robust sandwich covariance by patient, including full interaction covariance; verified via 200-replicate full-pipeline patient-level cluster bootstrap",
+    "intercurrent_ici": "Primary estimand is treatment policy. IPCW censoring at subsequent ICI crossover is a line-1 sensitivity analysis",
+    "grace_days": 28.0,
+    "n_boot": 200
+  },
+  "overlap_weighting_balance": {
+    "max_abs_smd_before": 2.4258,
+    "max_abs_smd_after": 0.024,
+    "max_abs_smd_after_nsclc": 0.0005,
+    "max_abs_smd_after_any_cell": 0.024,
+    "median_abs_smd_after": 0.0063,
+    "worst_covariate_after": "panel_im67",
+    "balance_definition": "Maximum absolute standardized mean difference across cancer-by-line cells with at least 80 patients. Means are overlap-weighted; the denominator is the unweighted pooled standard deviation.",
+    "covariates": [
+      {
+        "covariate": "age",
+        "smd_unweighted": 0.6169,
+        "smd_overlap_weighted": 0.0087,
+        "n_cells": 9
+      },
+      {
+        "covariate": "male",
+        "smd_unweighted": 0.3756,
+        "smd_overlap_weighted": 0.0056,
+        "n_cells": 9
+      },
+      {
+        "covariate": "ecog_ge2",
+        "smd_unweighted": 0.3568,
+        "smd_overlap_weighted": 0.01,
+        "n_cells": 9
+      },
+      {
+        "covariate": "ecog_known",
+        "smd_unweighted": 0.3389,
+        "smd_overlap_weighted": 0.0095,
+        "n_cells": 9
+      },
+      {
+        "covariate": "base_liver_met",
+        "smd_unweighted": 0.8777,
+        "smd_overlap_weighted": 0.0083,
+        "n_cells": 9
+      },
+      {
+        "covariate": "base_brain_met",
+        "smd_unweighted": 0.7074,
+        "smd_overlap_weighted": 0.0029,
+        "n_cells": 9
+      },
+      {
+        "covariate": "base_bone_met",
+        "smd_unweighted": 0.437,
+        "smd_overlap_weighted": 0.0053,
+        "n_cells": 9
+      },
+      {
+        "covariate": "smoker",
+        "smd_unweighted": 0.7437,
+        "smd_overlap_weighted": 0.0125,
+        "n_cells": 9
+      },
+      {
+        "covariate": "log_tmb",
+        "smd_unweighted": 2.4258,
+        "smd_overlap_weighted": 0.006,
+        "n_cells": 9
+      },
+      {
+        "covariate": "msi_high",
+        "smd_unweighted": 2.4005,
+        "smd_overlap_weighted": 0.0049,
+        "n_cells": 9
+      },
+      {
+        "covariate": "anc_eas",
+        "smd_unweighted": 0.3929,
+        "smd_overlap_weighted": 0.0167,
+        "n_cells": 9
+      },
+      {
+        "covariate": "anc_afr",
+        "smd_unweighted": 0.3286,
+        "smd_overlap_weighted": 0.01,
+        "n_cells": 9
+      },
+      {
+        "covariate": "panel_im67",
+        "smd_unweighted": 0.6597,
+        "smd_overlap_weighted": 0.024,
+        "n_cells": 9
+      },
+      {
+        "covariate": "pdl1_pos_flag",
+        "smd_unweighted": 1.0392,
+        "smd_overlap_weighted": 0.0029,
+        "n_cells": 9
+      },
+      {
+        "covariate": "pdl1_known_flag",
+        "smd_unweighted": 1.0711,
+        "smd_overlap_weighted": 0.0052,
+        "n_cells": 9
+      },
+      {
+        "covariate": "facets_purity",
+        "smd_unweighted": 0.437,
+        "smd_overlap_weighted": 0.0039,
+        "n_cells": 9
+      },
+      {
+        "covariate": "facets_wgd",
+        "smd_unweighted": 0.9655,
+        "smd_overlap_weighted": 0.0051,
+        "n_cells": 9
+      },
+      {
+        "covariate": "facets_ploidy",
+        "smd_unweighted": 0.7457,
+        "smd_overlap_weighted": 0.0063,
+        "n_cells": 9
+      },
+      {
+        "covariate": "fga_num",
+        "smd_unweighted": 1.6765,
+        "smd_overlap_weighted": 0.0087,
+        "n_cells": 9
+      }
+    ],
+    "cell_ess": [
+      {
+        "cell": "Breast Cancer|2",
+        "n_total": 1734,
+        "n_ici": 16,
+        "n_non_ici": 1718,
+        "ess_ici": 15.1,
+        "ess_non_ici": 150.8
+      },
+      {
+        "cell": "Breast Cancer|3",
+        "n_total": 1602,
+        "n_ici": 16,
+        "n_non_ici": 1586,
+        "ess_ici": 15.2,
+        "ess_non_ici": 176.0
+      },
+      {
+        "cell": "Colorectal Cancer|1",
+        "n_total": 870,
+        "n_ici": 23,
+        "n_non_ici": 847,
+        "ess_ici": 20.5,
+        "ess_non_ici": 69.9
+      },
+      {
+        "cell": "Colorectal Cancer|2",
+        "n_total": 1304,
+        "n_ici": 37,
+        "n_non_ici": 1267,
+        "ess_ici": 28.5,
+        "ess_non_ici": 62.6
+      },
+      {
+        "cell": "Colorectal Cancer|3",
+        "n_total": 1092,
+        "n_ici": 17,
+        "n_non_ici": 1075,
+        "ess_ici": 13.2,
+        "ess_non_ici": 39.3
+      },
+      {
+        "cell": "Non-Small Cell Lung Cancer|1",
+        "n_total": 1661,
+        "n_ici": 436,
+        "n_non_ici": 1225,
+        "ess_ici": 394.2,
+        "ess_non_ici": 739.2
+      },
+      {
+        "cell": "Non-Small Cell Lung Cancer|2",
+        "n_total": 1399,
+        "n_ici": 415,
+        "n_non_ici": 984,
+        "ess_ici": 383.3,
+        "ess_non_ici": 664.7
+      },
+      {
+        "cell": "Non-Small Cell Lung Cancer|3",
+        "n_total": 785,
+        "n_ici": 168,
+        "n_non_ici": 617,
+        "ess_ici": 159.9,
+        "ess_non_ici": 424.0
+      },
+      {
+        "cell": "Pancreatic Cancer|3",
+        "n_total": 708,
+        "n_ici": 12,
+        "n_non_ici": 696,
+        "ess_ici": 11.8,
+        "ess_non_ici": 72.8
+      }
+    ]
+  },
+  "msk50k_6p21_vs_lohhla_calibration": {
+    "arm6p_loss_vs_lohhla": {
+      "n": 38646,
+      "tp": 5046,
+      "fp": 374,
+      "fn": 5792,
+      "tn": 27434,
+      "loh_prev_pct": 28.04,
+      "proxy_prev_pct": 14.02,
+      "sensitivity": 0.466,
+      "specificity": 0.987,
+      "ppv": 0.931,
+      "npv": 0.826,
+      "cohen_kappa": 0.534
+    },
+    "arm6p_cn_del_vs_lohhla": {
+      "n": 38646,
+      "tp": 2037,
+      "fp": 247,
+      "fn": 8801,
+      "tn": 27561,
+      "loh_prev_pct": 28.04,
+      "proxy_prev_pct": 5.91,
+      "sensitivity": 0.188,
+      "specificity": 0.991,
+      "ppv": 0.892,
+      "npv": 0.758,
+      "cohen_kappa": 0.236
+    },
+    "cn_deletion_by_purity": {
+      "purity_lt_0.20": {
+        "n": 3143,
+        "tp": 30,
+        "fp": 14,
+        "fn": 695,
+        "tn": 2404,
+        "loh_prev_pct": 23.07,
+        "proxy_prev_pct": 1.4,
+        "sensitivity": 0.041,
+        "specificity": 0.994,
+        "ppv": 0.682,
+        "npv": 0.776,
+        "cohen_kappa": 0.053
+      },
+      "purity_ge_0.30": {
+        "n": 28412,
+        "tp": 1753,
+        "fp": 169,
+        "fn": 6019,
+        "tn": 20471,
+        "loh_prev_pct": 27.35,
+        "proxy_prev_pct": 6.76,
+        "sensitivity": 0.226,
+        "specificity": 0.992,
+        "ppv": 0.912,
+        "npv": 0.773,
+        "cohen_kappa": 0.284
+      }
+    }
+  },
+  "nsclc_thoracic": {
+    "mean_hed_z": {
+      "n_total": 4593,
+      "events_total": 2974,
+      "n_ici": 1183,
+      "events_ici": 836,
+      "n_non_ici": 3410,
+      "events_non_ici": 2138,
+      "hr_ici": {
+        "log_hr": 0.0236,
+        "se": 0.0367,
+        "hr": 1.024,
+        "ci_low": 0.953,
+        "ci_high": 1.1,
+        "p": 0.51994
+      },
+      "hr_non_ici": {
+        "log_hr": 0.026,
+        "se": 0.0319,
+        "hr": 1.026,
+        "ci_low": 0.964,
+        "ci_high": 1.093,
+        "p": 0.41551
+      },
+      "rhr_interaction": {
+        "log_hr": -0.0024,
+        "se": 0.0445,
+        "hr": 0.998,
+        "ci_low": 0.914,
+        "ci_high": 1.088,
+        "p": 0.95745
+      },
+      "se_interaction_model_based": 0.0406,
+      "se_interaction_robust": 0.0445,
+      "e_value_rhr": {
+        "e_point": 1.03,
+        "e_ci": 1.0
+      },
+      "n_rows_weighted": 4593
+    },
+    "hla_homozygous": {
+      "n_total": 4593,
+      "events_total": 2974,
+      "n_ici": 1183,
+      "events_ici": 836,
+      "n_non_ici": 3410,
+      "events_non_ici": 2138,
+      "hr_ici": {
+        "log_hr": 0.0282,
+        "se": 0.086,
+        "hr": 1.029,
+        "ci_low": 0.869,
+        "ci_high": 1.217,
+        "p": 0.7429
+      },
+      "hr_non_ici": {
+        "log_hr": -0.0874,
+        "se": 0.0811,
+        "hr": 0.916,
+        "ci_low": 0.782,
+        "ci_high": 1.074,
+        "p": 0.28141
+      },
+      "rhr_interaction": {
+        "log_hr": 0.1156,
+        "se": 0.107,
+        "hr": 1.123,
+        "ci_low": 0.91,
+        "ci_high": 1.384,
+        "p": 0.27993
+      },
+      "se_interaction_model_based": 0.0961,
+      "se_interaction_robust": 0.107,
+      "e_value_rhr": {
+        "e_point": 1.31,
+        "e_ci": 1.0
+      },
+      "n_rows_weighted": 4593
+    },
+    "hla_loh_any": {
+      "n_total": 3845,
+      "events_total": 2411,
+      "n_ici": 1019,
+      "events_ici": 705,
+      "n_non_ici": 2826,
+      "events_non_ici": 1706,
+      "hr_ici": {
+        "log_hr": -0.0317,
+        "se": 0.0836,
+        "hr": 0.969,
+        "ci_low": 0.822,
+        "ci_high": 1.141,
+        "p": 0.70402
+      },
+      "hr_non_ici": {
+        "log_hr": 0.038,
+        "se": 0.0752,
+        "hr": 1.039,
+        "ci_low": 0.896,
+        "ci_high": 1.204,
+        "p": 0.61323
+      },
+      "rhr_interaction": {
+        "log_hr": -0.0698,
+        "se": 0.0996,
+        "hr": 0.933,
+        "ci_low": 0.767,
+        "ci_high": 1.134,
+        "p": 0.4834
+      },
+      "se_interaction_model_based": 0.0894,
+      "se_interaction_robust": 0.0996,
+      "e_value_rhr": {
+        "e_point": 1.23,
+        "e_ci": 1.0
+      },
+      "n_rows_weighted": 3845
+    },
+    "arm6p_loss": {
+      "n_total": 4298,
+      "events_total": 2857,
+      "n_ici": 1055,
+      "events_ici": 758,
+      "n_non_ici": 3243,
+      "events_non_ici": 2099,
+      "hr_ici": {
+        "log_hr": 0.1132,
+        "se": 0.0995,
+        "hr": 1.12,
+        "ci_low": 0.921,
+        "ci_high": 1.361,
+        "p": 0.25535
+      },
+      "hr_non_ici": {
+        "log_hr": 0.0276,
+        "se": 0.0959,
+        "hr": 1.028,
+        "ci_low": 0.852,
+        "ci_high": 1.241,
+        "p": 0.77381
+      },
+      "rhr_interaction": {
+        "log_hr": 0.0856,
+        "se": 0.1208,
+        "hr": 1.089,
+        "ci_low": 0.86,
+        "ci_high": 1.38,
+        "p": 0.47824
+      },
+      "se_interaction_model_based": 0.1065,
+      "se_interaction_robust": 0.1208,
+      "e_value_rhr": {
+        "e_point": 1.26,
+        "e_ci": 1.0
+      },
+      "n_rows_weighted": 4298
+    }
+  },
+  "nsclc_multiplicity_bh": [
+    {
+      "biomarker": "mean_hed_z",
+      "p": 0.95745,
+      "q_bh": 0.9575
+    },
+    {
+      "biomarker": "hla_homozygous",
+      "p": 0.27993,
+      "q_bh": 0.6445
+    },
+    {
+      "biomarker": "hla_loh_any",
+      "p": 0.4834,
+      "q_bh": 0.6445
+    },
+    {
+      "biomarker": "arm6p_loss",
+      "p": 0.47824,
+      "q_bh": 0.6445
+    }
+  ],
+  "nsclc_subgroups": {
+    "mean_hed_z": {
+      "line1_only": {
+        "n_total": 1916,
+        "events_total": 1159,
+        "n_ici": 473,
+        "events_ici": 325,
+        "n_non_ici": 1443,
+        "events_non_ici": 834,
+        "hr_ici": {
+          "log_hr": 0.0138,
+          "se": 0.0661,
+          "hr": 1.014,
+          "ci_low": 0.891,
+          "ci_high": 1.154,
+          "p": 0.83428
+        },
+        "hr_non_ici": {
+          "log_hr": 0.0217,
+          "se": 0.0464,
+          "hr": 1.022,
+          "ci_low": 0.933,
+          "ci_high": 1.119,
+          "p": 0.63956
+        },
+        "rhr_interaction": {
+          "log_hr": -0.0079,
+          "se": 0.0802,
+          "hr": 0.992,
+          "ci_low": 0.848,
+          "ci_high": 1.161,
+          "p": 0.92144
+        },
+        "se_interaction_model_based": 0.0709,
+        "se_interaction_robust": 0.0802,
+        "e_value_rhr": {
+          "e_point": 1.07,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 1916
+      },
+      "line23_only": {
+        "n_total": 2677,
+        "events_total": 1815,
+        "n_ici": 710,
+        "events_ici": 511,
+        "n_non_ici": 1967,
+        "events_non_ici": 1304,
+        "hr_ici": {
+          "log_hr": 0.0176,
+          "se": 0.0438,
+          "hr": 1.018,
+          "ci_low": 0.934,
+          "ci_high": 1.109,
+          "p": 0.68813
+        },
+        "hr_non_ici": {
+          "log_hr": 0.0307,
+          "se": 0.0356,
+          "hr": 1.031,
+          "ci_low": 0.962,
+          "ci_high": 1.106,
+          "p": 0.38874
+        },
+        "rhr_interaction": {
+          "log_hr": -0.0131,
+          "se": 0.0527,
+          "hr": 0.987,
+          "ci_low": 0.89,
+          "ci_high": 1.094,
+          "p": 0.80365
+        },
+        "se_interaction_model_based": 0.0501,
+        "se_interaction_robust": 0.0527,
+        "e_value_rhr": {
+          "e_point": 1.09,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 2677
+      },
+      "high_purity_ge030": {
+        "n_total": 2737,
+        "events_total": 1829,
+        "n_ici": 729,
+        "events_ici": 537,
+        "n_non_ici": 2008,
+        "events_non_ici": 1292,
+        "hr_ici": {
+          "log_hr": 0.0114,
+          "se": 0.0409,
+          "hr": 1.011,
+          "ci_low": 0.934,
+          "ci_high": 1.096,
+          "p": 0.78077
+        },
+        "hr_non_ici": {
+          "log_hr": 0.0316,
+          "se": 0.0421,
+          "hr": 1.032,
+          "ci_low": 0.95,
+          "ci_high": 1.121,
+          "p": 0.45387
+        },
+        "rhr_interaction": {
+          "log_hr": -0.0202,
+          "se": 0.0529,
+          "hr": 0.98,
+          "ci_low": 0.883,
+          "ci_high": 1.087,
+          "p": 0.7028
+        },
+        "se_interaction_model_based": 0.049,
+        "se_interaction_robust": 0.0529,
+        "e_value_rhr": {
+          "e_point": 1.11,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 2737
+      },
+      "mono_ici": {
+        "n_total": 4149,
+        "events_total": 2644,
+        "n_ici": 739,
+        "events_ici": 506,
+        "n_non_ici": 3410,
+        "events_non_ici": 2138,
+        "hr_ici": {
+          "log_hr": 0.0612,
+          "se": 0.0459,
+          "hr": 1.063,
+          "ci_low": 0.972,
+          "ci_high": 1.163,
+          "p": 0.18257
+        },
+        "hr_non_ici": {
+          "log_hr": 0.0178,
+          "se": 0.0367,
+          "hr": 1.018,
+          "ci_low": 0.947,
+          "ci_high": 1.094,
+          "p": 0.62815
+        },
+        "rhr_interaction": {
+          "log_hr": 0.0434,
+          "se": 0.0537,
+          "hr": 1.044,
+          "ci_low": 0.94,
+          "ci_high": 1.16,
+          "p": 0.41872
+        },
+        "se_interaction_model_based": 0.0494,
+        "se_interaction_robust": 0.0537,
+        "e_value_rhr": {
+          "e_point": 1.17,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 4149
+      },
+      "combo_ici": {
+        "n_total": 3854,
+        "events_total": 2468,
+        "n_ici": 444,
+        "events_ici": 330,
+        "n_non_ici": 3410,
+        "events_non_ici": 2138,
+        "hr_ici": {
+          "log_hr": -0.0697,
+          "se": 0.0606,
+          "hr": 0.933,
+          "ci_low": 0.828,
+          "ci_high": 1.05,
+          "p": 0.24991
+        },
+        "hr_non_ici": {
+          "log_hr": 0.0401,
+          "se": 0.0357,
+          "hr": 1.041,
+          "ci_low": 0.97,
+          "ci_high": 1.116,
+          "p": 0.26199
+        },
+        "rhr_interaction": {
+          "log_hr": -0.1098,
+          "se": 0.0688,
+          "hr": 0.896,
+          "ci_low": 0.783,
+          "ci_high": 1.025,
+          "p": 0.11076
+        },
+        "se_interaction_model_based": 0.0615,
+        "se_interaction_robust": 0.0688,
+        "e_value_rhr": {
+          "e_point": 1.3,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 3854
+      },
+      "ow_rwpfs": {
+        "n_total": 4132,
+        "events_total": 3544,
+        "n_ici": 1030,
+        "events_ici": 931,
+        "n_non_ici": 3102,
+        "events_non_ici": 2613,
+        "hr_ici": {
+          "log_hr": -0.0151,
+          "se": 0.0364,
+          "hr": 0.985,
+          "ci_low": 0.917,
+          "ci_high": 1.058,
+          "p": 0.67825
+        },
+        "hr_non_ici": {
+          "log_hr": -0.0263,
+          "se": 0.0277,
+          "hr": 0.974,
+          "ci_low": 0.923,
+          "ci_high": 1.028,
+          "p": 0.3426
+        },
+        "rhr_interaction": {
+          "log_hr": 0.0112,
+          "se": 0.0436,
+          "hr": 1.011,
+          "ci_low": 0.928,
+          "ci_high": 1.101,
+          "p": 0.79709
+        },
+        "se_interaction_model_based": 0.0382,
+        "se_interaction_robust": 0.0436,
+        "e_value_rhr": {
+          "e_point": 1.08,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 4132
+      }
+    },
+    "hla_homozygous": {
+      "line1_only": {
+        "n_total": 1916,
+        "events_total": 1159,
+        "n_ici": 473,
+        "events_ici": 325,
+        "n_non_ici": 1443,
+        "events_non_ici": 834,
+        "hr_ici": {
+          "log_hr": -0.0126,
+          "se": 0.1424,
+          "hr": 0.987,
+          "ci_low": 0.747,
+          "ci_high": 1.305,
+          "p": 0.92952
+        },
+        "hr_non_ici": {
+          "log_hr": -0.0835,
+          "se": 0.1075,
+          "hr": 0.92,
+          "ci_low": 0.745,
+          "ci_high": 1.136,
+          "p": 0.43727
+        },
+        "rhr_interaction": {
+          "log_hr": 0.0709,
+          "se": 0.1775,
+          "hr": 1.073,
+          "ci_low": 0.758,
+          "ci_high": 1.52,
+          "p": 0.68953
+        },
+        "se_interaction_model_based": 0.1639,
+        "se_interaction_robust": 0.1775,
+        "e_value_rhr": {
+          "e_point": 1.23,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 1916
+      },
+      "line23_only": {
+        "n_total": 2677,
+        "events_total": 1815,
+        "n_ici": 710,
+        "events_ici": 511,
+        "n_non_ici": 1967,
+        "events_non_ici": 1304,
+        "hr_ici": {
+          "log_hr": 0.0756,
+          "se": 0.1057,
+          "hr": 1.079,
+          "ci_low": 0.877,
+          "ci_high": 1.327,
+          "p": 0.47437
+        },
+        "hr_non_ici": {
+          "log_hr": -0.0913,
+          "se": 0.0947,
+          "hr": 0.913,
+          "ci_low": 0.758,
+          "ci_high": 1.099,
+          "p": 0.33491
+        },
+        "rhr_interaction": {
+          "log_hr": 0.1669,
+          "se": 0.1316,
+          "hr": 1.182,
+          "ci_low": 0.913,
+          "ci_high": 1.529,
+          "p": 0.20455
+        },
+        "se_interaction_model_based": 0.1197,
+        "se_interaction_robust": 0.1316,
+        "e_value_rhr": {
+          "e_point": 1.4,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 2677
+      },
+      "high_purity_ge030": {
+        "n_total": 2737,
+        "events_total": 1829,
+        "n_ici": 729,
+        "events_ici": 537,
+        "n_non_ici": 2008,
+        "events_non_ici": 1292,
+        "hr_ici": {
+          "log_hr": 0.0625,
+          "se": 0.1014,
+          "hr": 1.064,
+          "ci_low": 0.873,
+          "ci_high": 1.298,
+          "p": 0.53771
+        },
+        "hr_non_ici": {
+          "log_hr": -0.0095,
+          "se": 0.1048,
+          "hr": 0.991,
+          "ci_low": 0.807,
+          "ci_high": 1.216,
+          "p": 0.92777
+        },
+        "rhr_interaction": {
+          "log_hr": 0.072,
+          "se": 0.1312,
+          "hr": 1.075,
+          "ci_low": 0.831,
+          "ci_high": 1.39,
+          "p": 0.58323
+        },
+        "se_interaction_model_based": 0.1176,
+        "se_interaction_robust": 0.1312,
+        "e_value_rhr": {
+          "e_point": 1.23,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 2737
+      },
+      "mono_ici": {
+        "n_total": 4149,
+        "events_total": 2644,
+        "n_ici": 739,
+        "events_ici": 506,
+        "n_non_ici": 3410,
+        "events_non_ici": 2138,
+        "hr_ici": {
+          "log_hr": -0.0474,
+          "se": 0.1111,
+          "hr": 0.954,
+          "ci_low": 0.767,
+          "ci_high": 1.186,
+          "p": 0.66988
+        },
+        "hr_non_ici": {
+          "log_hr": -0.041,
+          "se": 0.0922,
+          "hr": 0.96,
+          "ci_low": 0.801,
+          "ci_high": 1.15,
+          "p": 0.65693
+        },
+        "rhr_interaction": {
+          "log_hr": -0.0064,
+          "se": 0.1306,
+          "hr": 0.994,
+          "ci_low": 0.769,
+          "ci_high": 1.284,
+          "p": 0.96082
+        },
+        "se_interaction_model_based": 0.1174,
+        "se_interaction_robust": 0.1306,
+        "e_value_rhr": {
+          "e_point": 1.06,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 4149
+      },
+      "combo_ici": {
+        "n_total": 3854,
+        "events_total": 2468,
+        "n_ici": 444,
+        "events_ici": 330,
+        "n_non_ici": 3410,
+        "events_non_ici": 2138,
+        "hr_ici": {
+          "log_hr": 0.1346,
+          "se": 0.1315,
+          "hr": 1.144,
+          "ci_low": 0.884,
+          "ci_high": 1.481,
+          "p": 0.30614
+        },
+        "hr_non_ici": {
+          "log_hr": -0.1485,
+          "se": 0.0906,
+          "hr": 0.862,
+          "ci_low": 0.722,
+          "ci_high": 1.029,
+          "p": 0.10113
+        },
+        "rhr_interaction": {
+          "log_hr": 0.2831,
+          "se": 0.1561,
+          "hr": 1.327,
+          "ci_low": 0.977,
+          "ci_high": 1.802,
+          "p": 0.06966
+        },
+        "se_interaction_model_based": 0.1421,
+        "se_interaction_robust": 0.1561,
+        "e_value_rhr": {
+          "e_point": 1.57,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 3854
+      },
+      "ow_rwpfs": {
+        "n_total": 4132,
+        "events_total": 3544,
+        "n_ici": 1030,
+        "events_ici": 931,
+        "n_non_ici": 3102,
+        "events_non_ici": 2613,
+        "hr_ici": {
+          "log_hr": -0.0169,
+          "se": 0.0845,
+          "hr": 0.983,
+          "ci_low": 0.833,
+          "ci_high": 1.16,
+          "p": 0.8418
+        },
+        "hr_non_ici": {
+          "log_hr": 0.0792,
+          "se": 0.0641,
+          "hr": 1.082,
+          "ci_low": 0.955,
+          "ci_high": 1.227,
+          "p": 0.21633
+        },
+        "rhr_interaction": {
+          "log_hr": -0.0961,
+          "se": 0.1019,
+          "hr": 0.908,
+          "ci_low": 0.744,
+          "ci_high": 1.109,
+          "p": 0.34564
+        },
+        "se_interaction_model_based": 0.0901,
+        "se_interaction_robust": 0.1019,
+        "e_value_rhr": {
+          "e_point": 1.28,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 4132
+      }
+    },
+    "hla_loh_any": {
+      "line1_only": {
+        "n_total": 1661,
+        "events_total": 967,
+        "n_ici": 436,
+        "events_ici": 296,
+        "n_non_ici": 1225,
+        "events_non_ici": 671,
+        "hr_ici": {
+          "log_hr": 0.0055,
+          "se": 0.1223,
+          "hr": 1.005,
+          "ci_low": 0.791,
+          "ci_high": 1.278,
+          "p": 0.96443
+        },
+        "hr_non_ici": {
+          "log_hr": -0.0169,
+          "se": 0.1018,
+          "hr": 0.983,
+          "ci_low": 0.805,
+          "ci_high": 1.2,
+          "p": 0.86853
+        },
+        "rhr_interaction": {
+          "log_hr": 0.0223,
+          "se": 0.1543,
+          "hr": 1.023,
+          "ci_low": 0.756,
+          "ci_high": 1.384,
+          "p": 0.88504
+        },
+        "se_interaction_model_based": 0.1398,
+        "se_interaction_robust": 0.1543,
+        "e_value_rhr": {
+          "e_point": 1.12,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 1661
+      },
+      "line23_only": {
+        "n_total": 2184,
+        "events_total": 1444,
+        "n_ici": 583,
+        "events_ici": 409,
+        "n_non_ici": 1601,
+        "events_non_ici": 1035,
+        "hr_ici": {
+          "log_hr": -0.0294,
+          "se": 0.1119,
+          "hr": 0.971,
+          "ci_low": 0.78,
+          "ci_high": 1.209,
+          "p": 0.79249
+        },
+        "hr_non_ici": {
+          "log_hr": 0.0717,
+          "se": 0.0898,
+          "hr": 1.074,
+          "ci_low": 0.901,
+          "ci_high": 1.281,
+          "p": 0.42514
+        },
+        "rhr_interaction": {
+          "log_hr": -0.1011,
+          "se": 0.1324,
+          "hr": 0.904,
+          "ci_low": 0.697,
+          "ci_high": 1.172,
+          "p": 0.445
+        },
+        "se_interaction_model_based": 0.1171,
+        "se_interaction_robust": 0.1324,
+        "e_value_rhr": {
+          "e_point": 1.29,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 2184
+      },
+      "high_purity_ge030": {
+        "n_total": 2384,
+        "events_total": 1540,
+        "n_ici": 645,
+        "events_ici": 464,
+        "n_non_ici": 1739,
+        "events_non_ici": 1076,
+        "hr_ici": {
+          "log_hr": 0.1103,
+          "se": 0.099,
+          "hr": 1.117,
+          "ci_low": 0.92,
+          "ci_high": 1.356,
+          "p": 0.26498
+        },
+        "hr_non_ici": {
+          "log_hr": 0.0433,
+          "se": 0.0995,
+          "hr": 1.044,
+          "ci_low": 0.859,
+          "ci_high": 1.269,
+          "p": 0.66365
+        },
+        "rhr_interaction": {
+          "log_hr": 0.067,
+          "se": 0.1256,
+          "hr": 1.069,
+          "ci_low": 0.836,
+          "ci_high": 1.368,
+          "p": 0.59352
+        },
+        "se_interaction_model_based": 0.1108,
+        "se_interaction_robust": 0.1256,
+        "e_value_rhr": {
+          "e_point": 1.22,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 2384
+      },
+      "mono_ici": {
+        "n_total": 3440,
+        "events_total": 2112,
+        "n_ici": 614,
+        "events_ici": 406,
+        "n_non_ici": 2826,
+        "events_non_ici": 1706,
+        "hr_ici": {
+          "log_hr": -0.0333,
+          "se": 0.1109,
+          "hr": 0.967,
+          "ci_low": 0.778,
+          "ci_high": 1.202,
+          "p": 0.76417
+        },
+        "hr_non_ici": {
+          "log_hr": 0.047,
+          "se": 0.0857,
+          "hr": 1.048,
+          "ci_low": 0.886,
+          "ci_high": 1.24,
+          "p": 0.5835
+        },
+        "rhr_interaction": {
+          "log_hr": -0.0802,
+          "se": 0.1243,
+          "hr": 0.923,
+          "ci_low": 0.723,
+          "ci_high": 1.177,
+          "p": 0.51843
+        },
+        "se_interaction_model_based": 0.1095,
+        "se_interaction_robust": 0.1243,
+        "e_value_rhr": {
+          "e_point": 1.25,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 3440
+      },
+      "combo_ici": {
+        "n_total": 3231,
+        "events_total": 2005,
+        "n_ici": 405,
+        "events_ici": 299,
+        "n_non_ici": 2826,
+        "events_non_ici": 1706,
+        "hr_ici": {
+          "log_hr": -0.0067,
+          "se": 0.1211,
+          "hr": 0.993,
+          "ci_low": 0.783,
+          "ci_high": 1.259,
+          "p": 0.95587
+        },
+        "hr_non_ici": {
+          "log_hr": 0.0068,
+          "se": 0.0854,
+          "hr": 1.007,
+          "ci_low": 0.852,
+          "ci_high": 1.19,
+          "p": 0.93614
+        },
+        "rhr_interaction": {
+          "log_hr": -0.0135,
+          "se": 0.1393,
+          "hr": 0.987,
+          "ci_low": 0.751,
+          "ci_high": 1.296,
+          "p": 0.92257
+        },
+        "se_interaction_model_based": 0.1281,
+        "se_interaction_robust": 0.1393,
+        "e_value_rhr": {
+          "e_point": 1.09,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 3231
+      },
+      "ow_rwpfs": {
+        "n_total": 3466,
+        "events_total": 2936,
+        "n_ici": 893,
+        "events_ici": 802,
+        "n_non_ici": 2573,
+        "events_non_ici": 2134,
+        "hr_ici": {
+          "log_hr": -0.1134,
+          "se": 0.0755,
+          "hr": 0.893,
+          "ci_low": 0.77,
+          "ci_high": 1.035,
+          "p": 0.13309
+        },
+        "hr_non_ici": {
+          "log_hr": 0.0374,
+          "se": 0.0644,
+          "hr": 1.038,
+          "ci_low": 0.915,
+          "ci_high": 1.178,
+          "p": 0.56153
+        },
+        "rhr_interaction": {
+          "log_hr": -0.1507,
+          "se": 0.092,
+          "hr": 0.86,
+          "ci_low": 0.718,
+          "ci_high": 1.03,
+          "p": 0.10119
+        },
+        "se_interaction_model_based": 0.0835,
+        "se_interaction_robust": 0.092,
+        "e_value_rhr": {
+          "e_point": 1.37,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 3466
+      }
+    }
+  },
+  "multiplicity_bh_nine_primary": [
+    {
+      "biomarker": "mean_hed_z",
+      "p": 0.49409,
+      "q_bh": 0.6902
+    },
+    {
+      "biomarker": "mean_hed_high_q3",
+      "p": 0.28686,
+      "q_bh": 0.6902
+    },
+    {
+      "biomarker": "mean_hed_high_med",
+      "p": 0.06943,
+      "q_bh": 0.6249
+    },
+    {
+      "biomarker": "hla_homozygous",
+      "p": 0.56109,
+      "q_bh": 0.6902
+    },
+    {
+      "biomarker": "hla_loh_any",
+      "p": 0.60196,
+      "q_bh": 0.6902
+    },
+    {
+      "biomarker": "hla_loh_ge2",
+      "p": 0.24749,
+      "q_bh": 0.6902
+    },
+    {
+      "biomarker": "focal_hla_loh",
+      "p": 0.54273,
+      "q_bh": 0.6902
+    },
+    {
+      "biomarker": "arm6p_loss",
+      "p": 0.82226,
+      "q_bh": 0.8223
+    },
+    {
+      "biomarker": "arm6p_with_loh",
+      "p": 0.61348,
+      "q_bh": 0.6902
+    }
+  ],
+  "bootstrap_primary_rhr": {
+    "mean_hed_z": {
+      "n_boot_finite": 200,
+      "median_rhr": 1.034,
+      "ci_low": 0.924,
+      "ci_high": 1.137
+    },
+    "hla_homozygous": {
+      "n_boot_finite": 200,
+      "median_rhr": 1.083,
+      "ci_low": 0.845,
+      "ci_high": 1.444
+    },
+    "hla_loh_any": {
+      "n_boot_finite": 200,
+      "median_rhr": 0.941,
+      "ci_low": 0.729,
+      "ci_high": 1.218
+    }
+  },
+  "bootstrap_nsclc_rhr": {
+    "mean_hed_z": {
+      "n_boot_finite": 200,
+      "median_rhr": 0.998,
+      "ci_low": 0.917,
+      "ci_high": 1.09
+    },
+    "hla_homozygous": {
+      "n_boot_finite": 200,
+      "median_rhr": 1.138,
+      "ci_low": 0.868,
+      "ci_high": 1.406
+    },
+    "hla_loh_any": {
+      "n_boot_finite": 200,
+      "median_rhr": 0.925,
+      "ci_low": 0.76,
+      "ci_high": 1.076
+    }
+  },
+  "primary_decoupling_models": {
+    "mean_hed_z": {
+      "label": "Germline mean HED (per +1 SD)",
+      "ow_os": {
+        "n_total": 12737,
+        "events_total": 6989,
+        "n_ici": 1321,
+        "events_ici": 904,
+        "n_non_ici": 11416,
+        "events_non_ici": 6085,
+        "hr_ici": {
+          "log_hr": 0.0208,
+          "se": 0.037,
+          "hr": 1.021,
+          "ci_low": 0.95,
+          "ci_high": 1.098,
+          "p": 0.57455
+        },
+        "hr_non_ici": {
+          "log_hr": -0.0149,
+          "se": 0.0408,
+          "hr": 0.985,
+          "ci_low": 0.909,
+          "ci_high": 1.067,
+          "p": 0.71463
+        },
+        "rhr_interaction": {
+          "log_hr": 0.0357,
+          "se": 0.0522,
+          "hr": 1.036,
+          "ci_low": 0.936,
+          "ci_high": 1.148,
+          "p": 0.49409
+        },
+        "se_interaction_model_based": 0.036,
+        "se_interaction_robust": 0.0522,
+        "e_value_rhr": {
+          "e_point": 1.15,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 12737
+      },
+      "unweighted_adj_os": {
+        "n_total": 17206,
+        "events_total": 9090,
+        "n_ici": 1355,
+        "events_ici": 926,
+        "n_non_ici": 15851,
+        "events_non_ici": 8164,
+        "hr_ici": {
+          "log_hr": 0.0121,
+          "se": 0.0389,
+          "hr": 1.012,
+          "ci_low": 0.938,
+          "ci_high": 1.092,
+          "p": 0.75526
+        },
+        "hr_non_ici": {
+          "log_hr": -0.005,
+          "se": 0.0146,
+          "hr": 0.995,
+          "ci_low": 0.967,
+          "ci_high": 1.024,
+          "p": 0.73212
+        },
+        "rhr_interaction": {
+          "log_hr": 0.0171,
+          "se": 0.0403,
+          "hr": 1.017,
+          "ci_low": 0.94,
+          "ci_high": 1.101,
+          "p": 0.67121
+        },
+        "se_interaction_model_based": 0.035,
+        "se_interaction_robust": 0.0403,
+        "e_value_rhr": {
+          "e_point": 1.1,
+          "e_ci": 1.0
+        }
+      },
+      "ow_rwpfs": {
+        "n_total": 11063,
+        "events_total": 8200,
+        "n_ici": 1142,
+        "events_ici": 1013,
+        "n_non_ici": 9921,
+        "events_non_ici": 7187,
+        "hr_ici": {
+          "log_hr": -0.0055,
+          "se": 0.0363,
+          "hr": 0.995,
+          "ci_low": 0.926,
+          "ci_high": 1.068,
+          "p": 0.88016
+        },
+        "hr_non_ici": {
+          "log_hr": -0.0269,
+          "se": 0.0356,
+          "hr": 0.973,
+          "ci_low": 0.908,
+          "ci_high": 1.044,
+          "p": 0.44904
+        },
+        "rhr_interaction": {
+          "log_hr": 0.0215,
+          "se": 0.0497,
+          "hr": 1.022,
+          "ci_low": 0.927,
+          "ci_high": 1.126,
+          "p": 0.66558
+        },
+        "se_interaction_model_based": 0.0334,
+        "se_interaction_robust": 0.0497,
+        "e_value_rhr": {
+          "e_point": 1.12,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 11063
+      }
+    },
+    "mean_hed_high_q3": {
+      "label": "Germline mean HED high (Q3 or above)",
+      "ow_os": {
+        "n_total": 12737,
+        "events_total": 6989,
+        "n_ici": 1321,
+        "events_ici": 904,
+        "n_non_ici": 11416,
+        "events_non_ici": 6085,
+        "hr_ici": {
+          "log_hr": 0.0832,
+          "se": 0.0846,
+          "hr": 1.087,
+          "ci_low": 0.921,
+          "ci_high": 1.283,
+          "p": 0.32532
+        },
+        "hr_non_ici": {
+          "log_hr": -0.0365,
+          "se": 0.0835,
+          "hr": 0.964,
+          "ci_low": 0.819,
+          "ci_high": 1.136,
+          "p": 0.66177
+        },
+        "rhr_interaction": {
+          "log_hr": 0.1198,
+          "se": 0.1125,
+          "hr": 1.127,
+          "ci_low": 0.904,
+          "ci_high": 1.405,
+          "p": 0.28686
+        },
+        "se_interaction_model_based": 0.0814,
+        "se_interaction_robust": 0.1125,
+        "e_value_rhr": {
+          "e_point": 1.32,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 12737
+      },
+      "unweighted_adj_os": {
+        "n_total": 17206,
+        "events_total": 9090,
+        "n_ici": 1355,
+        "events_ici": 926,
+        "n_non_ici": 15851,
+        "events_non_ici": 8164,
+        "hr_ici": {
+          "log_hr": 0.0275,
+          "se": 0.0908,
+          "hr": 1.028,
+          "ci_low": 0.86,
+          "ci_high": 1.228,
+          "p": 0.76223
+        },
+        "hr_non_ici": {
+          "log_hr": 0.0052,
+          "se": 0.0341,
+          "hr": 1.005,
+          "ci_low": 0.94,
+          "ci_high": 1.075,
+          "p": 0.8795
+        },
+        "rhr_interaction": {
+          "log_hr": 0.0223,
+          "se": 0.0944,
+          "hr": 1.023,
+          "ci_low": 0.85,
+          "ci_high": 1.23,
+          "p": 0.81324
+        },
+        "se_interaction_model_based": 0.0796,
+        "se_interaction_robust": 0.0944,
+        "e_value_rhr": {
+          "e_point": 1.12,
+          "e_ci": 1.0
+        }
+      },
+      "ow_rwpfs": {
+        "n_total": 11063,
+        "events_total": 8200,
+        "n_ici": 1142,
+        "events_ici": 1013,
+        "n_non_ici": 9921,
+        "events_non_ici": 7187,
+        "hr_ici": {
+          "log_hr": 0.0224,
+          "se": 0.0841,
+          "hr": 1.023,
+          "ci_low": 0.867,
+          "ci_high": 1.206,
+          "p": 0.78952
+        },
+        "hr_non_ici": {
+          "log_hr": -0.1304,
+          "se": 0.0834,
+          "hr": 0.878,
+          "ci_low": 0.745,
+          "ci_high": 1.034,
+          "p": 0.11806
+        },
+        "rhr_interaction": {
+          "log_hr": 0.1528,
+          "se": 0.1148,
+          "hr": 1.165,
+          "ci_low": 0.93,
+          "ci_high": 1.459,
+          "p": 0.1832
+        },
+        "se_interaction_model_based": 0.0777,
+        "se_interaction_robust": 0.1148,
+        "e_value_rhr": {
+          "e_point": 1.37,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 11063
+      }
+    },
+    "mean_hed_high_med": {
+      "label": "Germline mean HED high (median or above)",
+      "ow_os": {
+        "n_total": 12737,
+        "events_total": 6989,
+        "n_ici": 1321,
+        "events_ici": 904,
+        "n_non_ici": 11416,
+        "events_non_ici": 6085,
+        "hr_ici": {
+          "log_hr": 0.1003,
+          "se": 0.0738,
+          "hr": 1.105,
+          "ci_low": 0.957,
+          "ci_high": 1.278,
+          "p": 0.17424
+        },
+        "hr_non_ici": {
+          "log_hr": -0.0897,
+          "se": 0.0821,
+          "hr": 0.914,
+          "ci_low": 0.778,
+          "ci_high": 1.074,
+          "p": 0.27437
+        },
+        "rhr_interaction": {
+          "log_hr": 0.19,
+          "se": 0.1046,
+          "hr": 1.209,
+          "ci_low": 0.985,
+          "ci_high": 1.484,
+          "p": 0.06943
+        },
+        "se_interaction_model_based": 0.0697,
+        "se_interaction_robust": 0.1046,
+        "e_value_rhr": {
+          "e_point": 1.43,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 12737
+      },
+      "unweighted_adj_os": {
+        "n_total": 17206,
+        "events_total": 9090,
+        "n_ici": 1355,
+        "events_ici": 926,
+        "n_non_ici": 15851,
+        "events_non_ici": 8164,
+        "hr_ici": {
+          "log_hr": 0.0938,
+          "se": 0.075,
+          "hr": 1.098,
+          "ci_low": 0.948,
+          "ci_high": 1.272,
+          "p": 0.21111
+        },
+        "hr_non_ici": {
+          "log_hr": -0.0085,
+          "se": 0.03,
+          "hr": 0.992,
+          "ci_low": 0.935,
+          "ci_high": 1.051,
+          "p": 0.77639
+        },
+        "rhr_interaction": {
+          "log_hr": 0.1023,
+          "se": 0.0779,
+          "hr": 1.108,
+          "ci_low": 0.951,
+          "ci_high": 1.29,
+          "p": 0.18887
+        },
+        "se_interaction_model_based": 0.068,
+        "se_interaction_robust": 0.0779,
+        "e_value_rhr": {
+          "e_point": 1.29,
+          "e_ci": 1.0
+        }
+      },
+      "ow_rwpfs": {
+        "n_total": 11063,
+        "events_total": 8200,
+        "n_ici": 1142,
+        "events_ici": 1013,
+        "n_non_ici": 9921,
+        "events_non_ici": 7187,
+        "hr_ici": {
+          "log_hr": 0.0163,
+          "se": 0.072,
+          "hr": 1.016,
+          "ci_low": 0.883,
+          "ci_high": 1.171,
+          "p": 0.82062
+        },
+        "hr_non_ici": {
+          "log_hr": -0.0657,
+          "se": 0.0779,
+          "hr": 0.936,
+          "ci_low": 0.804,
+          "ci_high": 1.091,
+          "p": 0.39938
+        },
+        "rhr_interaction": {
+          "log_hr": 0.082,
+          "se": 0.103,
+          "hr": 1.085,
+          "ci_low": 0.887,
+          "ci_high": 1.328,
+          "p": 0.42603
+        },
+        "se_interaction_model_based": 0.0662,
+        "se_interaction_robust": 0.103,
+        "e_value_rhr": {
+          "e_point": 1.25,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 11063
+      }
+    },
+    "hla_homozygous": {
+      "label": "Germline HLA-I homozygosity (1 or more loci)",
+      "ow_os": {
+        "n_total": 12737,
+        "events_total": 6989,
+        "n_ici": 1321,
+        "events_ici": 904,
+        "n_non_ici": 11416,
+        "events_non_ici": 6085,
+        "hr_ici": {
+          "log_hr": 0.0507,
+          "se": 0.0862,
+          "hr": 1.052,
+          "ci_low": 0.888,
+          "ci_high": 1.246,
+          "p": 0.55622
+        },
+        "hr_non_ici": {
+          "log_hr": -0.0188,
+          "se": 0.0927,
+          "hr": 0.981,
+          "ci_low": 0.818,
+          "ci_high": 1.177,
+          "p": 0.83914
+        },
+        "rhr_interaction": {
+          "log_hr": 0.0695,
+          "se": 0.1196,
+          "hr": 1.072,
+          "ci_low": 0.848,
+          "ci_high": 1.355,
+          "p": 0.56109
+        },
+        "se_interaction_model_based": 0.0844,
+        "se_interaction_robust": 0.1196,
+        "e_value_rhr": {
+          "e_point": 1.23,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 12737
+      },
+      "unweighted_adj_os": {
+        "n_total": 17206,
+        "events_total": 9090,
+        "n_ici": 1355,
+        "events_ici": 926,
+        "n_non_ici": 15851,
+        "events_non_ici": 8164,
+        "hr_ici": {
+          "log_hr": 0.041,
+          "se": 0.0889,
+          "hr": 1.042,
+          "ci_low": 0.875,
+          "ci_high": 1.24,
+          "p": 0.64496
+        },
+        "hr_non_ici": {
+          "log_hr": 0.0148,
+          "se": 0.0357,
+          "hr": 1.015,
+          "ci_low": 0.946,
+          "ci_high": 1.089,
+          "p": 0.67837
+        },
+        "rhr_interaction": {
+          "log_hr": 0.0261,
+          "se": 0.0923,
+          "hr": 1.026,
+          "ci_low": 0.857,
+          "ci_high": 1.23,
+          "p": 0.77699
+        },
+        "se_interaction_model_based": 0.0823,
+        "se_interaction_robust": 0.0923,
+        "e_value_rhr": {
+          "e_point": 1.13,
+          "e_ci": 1.0
+        }
+      },
+      "ow_rwpfs": {
+        "n_total": 11063,
+        "events_total": 8200,
+        "n_ici": 1142,
+        "events_ici": 1013,
+        "n_non_ici": 9921,
+        "events_non_ici": 7187,
+        "hr_ici": {
+          "log_hr": 0.0037,
+          "se": 0.0855,
+          "hr": 1.004,
+          "ci_low": 0.849,
+          "ci_high": 1.187,
+          "p": 0.96553
+        },
+        "hr_non_ici": {
+          "log_hr": -0.1009,
+          "se": 0.094,
+          "hr": 0.904,
+          "ci_low": 0.752,
+          "ci_high": 1.087,
+          "p": 0.28302
+        },
+        "rhr_interaction": {
+          "log_hr": 0.1046,
+          "se": 0.1251,
+          "hr": 1.11,
+          "ci_low": 0.869,
+          "ci_high": 1.419,
+          "p": 0.40289
+        },
+        "se_interaction_model_based": 0.0799,
+        "se_interaction_robust": 0.1251,
+        "e_value_rhr": {
+          "e_point": 1.29,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 11063
+      }
+    },
+    "hla_loh_any": {
+      "label": "Somatic HLA-I LOH (any callable locus)",
+      "ow_os": {
+        "n_total": 11155,
+        "events_total": 5855,
+        "n_ici": 1140,
+        "events_ici": 760,
+        "n_non_ici": 10015,
+        "events_non_ici": 5095,
+        "hr_ici": {
+          "log_hr": -0.0671,
+          "se": 0.0855,
+          "hr": 0.935,
+          "ci_low": 0.791,
+          "ci_high": 1.106,
+          "p": 0.43237
+        },
+        "hr_non_ici": {
+          "log_hr": -0.0079,
+          "se": 0.0893,
+          "hr": 0.992,
+          "ci_low": 0.833,
+          "ci_high": 1.182,
+          "p": 0.92961
+        },
+        "rhr_interaction": {
+          "log_hr": -0.0592,
+          "se": 0.1136,
+          "hr": 0.942,
+          "ci_low": 0.754,
+          "ci_high": 1.178,
+          "p": 0.60196
+        },
+        "se_interaction_model_based": 0.0784,
+        "se_interaction_robust": 0.1136,
+        "e_value_rhr": {
+          "e_point": 1.21,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 11155
+      },
+      "unweighted_adj_os": {
+        "n_total": 15280,
+        "events_total": 7791,
+        "n_ici": 1173,
+        "events_ici": 782,
+        "n_non_ici": 14107,
+        "events_non_ici": 7009,
+        "hr_ici": {
+          "log_hr": -0.1393,
+          "se": 0.0842,
+          "hr": 0.87,
+          "ci_low": 0.738,
+          "ci_high": 1.026,
+          "p": 0.09816
+        },
+        "hr_non_ici": {
+          "log_hr": -0.063,
+          "se": 0.0367,
+          "hr": 0.939,
+          "ci_low": 0.874,
+          "ci_high": 1.009,
+          "p": 0.08594
+        },
+        "rhr_interaction": {
+          "log_hr": -0.0763,
+          "se": 0.0877,
+          "hr": 0.927,
+          "ci_low": 0.78,
+          "ci_high": 1.1,
+          "p": 0.38434
+        },
+        "se_interaction_model_based": 0.0765,
+        "se_interaction_robust": 0.0877,
+        "e_value_rhr": {
+          "e_point": 1.24,
+          "e_ci": 1.0
+        }
+      },
+      "ow_rwpfs": {
+        "n_total": 9665,
+        "events_total": 6956,
+        "n_ici": 990,
+        "events_ici": 872,
+        "n_non_ici": 8675,
+        "events_non_ici": 6084,
+        "hr_ici": {
+          "log_hr": -0.1896,
+          "se": 0.0828,
+          "hr": 0.827,
+          "ci_low": 0.703,
+          "ci_high": 0.973,
+          "p": 0.02203
+        },
+        "hr_non_ici": {
+          "log_hr": -0.0791,
+          "se": 0.0904,
+          "hr": 0.924,
+          "ci_low": 0.774,
+          "ci_high": 1.103,
+          "p": 0.38179
+        },
+        "rhr_interaction": {
+          "log_hr": -0.1105,
+          "se": 0.1176,
+          "hr": 0.895,
+          "ci_low": 0.711,
+          "ci_high": 1.127,
+          "p": 0.34733
+        },
+        "se_interaction_model_based": 0.0741,
+        "se_interaction_robust": 0.1176,
+        "e_value_rhr": {
+          "e_point": 1.3,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 9665
+      }
+    },
+    "hla_loh_ge2": {
+      "label": "Somatic HLA-I LOH (2 or more loci)",
+      "ow_os": {
+        "n_total": 11155,
+        "events_total": 5855,
+        "n_ici": 1140,
+        "events_ici": 760,
+        "n_non_ici": 10015,
+        "events_non_ici": 5095,
+        "hr_ici": {
+          "log_hr": -0.1238,
+          "se": 0.0953,
+          "hr": 0.884,
+          "ci_low": 0.733,
+          "ci_high": 1.065,
+          "p": 0.19353
+        },
+        "hr_non_ici": {
+          "log_hr": 0.026,
+          "se": 0.0991,
+          "hr": 1.026,
+          "ci_low": 0.845,
+          "ci_high": 1.246,
+          "p": 0.7929
+        },
+        "rhr_interaction": {
+          "log_hr": -0.1499,
+          "se": 0.1296,
+          "hr": 0.861,
+          "ci_low": 0.668,
+          "ci_high": 1.11,
+          "p": 0.24749
+        },
+        "se_interaction_model_based": 0.0902,
+        "se_interaction_robust": 0.1296,
+        "e_value_rhr": {
+          "e_point": 1.37,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 11155
+      },
+      "unweighted_adj_os": {
+        "n_total": 15280,
+        "events_total": 7791,
+        "n_ici": 1173,
+        "events_ici": 782,
+        "n_non_ici": 14107,
+        "events_non_ici": 7009,
+        "hr_ici": {
+          "log_hr": -0.18,
+          "se": 0.0965,
+          "hr": 0.835,
+          "ci_low": 0.691,
+          "ci_high": 1.009,
+          "p": 0.0622
+        },
+        "hr_non_ici": {
+          "log_hr": -0.0701,
+          "se": 0.0434,
+          "hr": 0.932,
+          "ci_low": 0.856,
+          "ci_high": 1.015,
+          "p": 0.10663
+        },
+        "rhr_interaction": {
+          "log_hr": -0.11,
+          "se": 0.1013,
+          "hr": 0.896,
+          "ci_low": 0.734,
+          "ci_high": 1.093,
+          "p": 0.27772
+        },
+        "se_interaction_model_based": 0.0881,
+        "se_interaction_robust": 0.1013,
+        "e_value_rhr": {
+          "e_point": 1.3,
+          "e_ci": 1.0
+        }
+      },
+      "ow_rwpfs": {
+        "n_total": 9665,
+        "events_total": 6956,
+        "n_ici": 990,
+        "events_ici": 872,
+        "n_non_ici": 8675,
+        "events_non_ici": 6084,
+        "hr_ici": {
+          "log_hr": -0.2453,
+          "se": 0.0917,
+          "hr": 0.782,
+          "ci_low": 0.654,
+          "ci_high": 0.936,
+          "p": 0.00745
+        },
+        "hr_non_ici": {
+          "log_hr": -0.1227,
+          "se": 0.1103,
+          "hr": 0.885,
+          "ci_low": 0.713,
+          "ci_high": 1.098,
+          "p": 0.2659
+        },
+        "rhr_interaction": {
+          "log_hr": -0.1227,
+          "se": 0.1414,
+          "hr": 0.885,
+          "ci_low": 0.67,
+          "ci_high": 1.167,
+          "p": 0.38578
+        },
+        "se_interaction_model_based": 0.0849,
+        "se_interaction_robust": 0.1414,
+        "e_value_rhr": {
+          "e_point": 1.32,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 9665
+      }
+    },
+    "focal_hla_loh": {
+      "label": "Focal HLA-I LOH without 6p arm loss",
+      "ow_os": {
+        "n_total": 7509,
+        "events_total": 4051,
+        "n_ici": 940,
+        "events_ici": 626,
+        "n_non_ici": 6569,
+        "events_non_ici": 3425,
+        "hr_ici": {
+          "log_hr": -0.1592,
+          "se": 0.1238,
+          "hr": 0.853,
+          "ci_low": 0.669,
+          "ci_high": 1.087,
+          "p": 0.19846
+        },
+        "hr_non_ici": {
+          "log_hr": -0.074,
+          "se": 0.0878,
+          "hr": 0.929,
+          "ci_low": 0.782,
+          "ci_high": 1.103,
+          "p": 0.39928
+        },
+        "rhr_interaction": {
+          "log_hr": -0.0852,
+          "se": 0.14,
+          "hr": 0.918,
+          "ci_low": 0.698,
+          "ci_high": 1.208,
+          "p": 0.54273
+        },
+        "se_interaction_model_based": 0.1141,
+        "se_interaction_robust": 0.14,
+        "e_value_rhr": {
+          "e_point": 1.26,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 7509
+      },
+      "unweighted_adj_os": {
+        "n_total": 13141,
+        "events_total": 6545,
+        "n_ici": 983,
+        "events_ici": 652,
+        "n_non_ici": 12158,
+        "events_non_ici": 5893,
+        "hr_ici": {
+          "log_hr": -0.1868,
+          "se": 0.1181,
+          "hr": 0.83,
+          "ci_low": 0.658,
+          "ci_high": 1.046,
+          "p": 0.11359
+        },
+        "hr_non_ici": {
+          "log_hr": -0.0288,
+          "se": 0.0498,
+          "hr": 0.972,
+          "ci_low": 0.881,
+          "ci_high": 1.071,
+          "p": 0.56281
+        },
+        "rhr_interaction": {
+          "log_hr": -0.158,
+          "se": 0.1237,
+          "hr": 0.854,
+          "ci_low": 0.67,
+          "ci_high": 1.088,
+          "p": 0.20156
+        },
+        "se_interaction_model_based": 0.106,
+        "se_interaction_robust": 0.1237,
+        "e_value_rhr": {
+          "e_point": 1.38,
+          "e_ci": 1.0
+        }
+      },
+      "ow_rwpfs": {
+        "n_total": 6919,
+        "events_total": 5330,
+        "n_ici": 836,
+        "events_ici": 742,
+        "n_non_ici": 6083,
+        "events_non_ici": 4588,
+        "hr_ici": {
+          "log_hr": -0.0778,
+          "se": 0.1076,
+          "hr": 0.925,
+          "ci_low": 0.749,
+          "ci_high": 1.142,
+          "p": 0.46964
+        },
+        "hr_non_ici": {
+          "log_hr": -0.1052,
+          "se": 0.0919,
+          "hr": 0.9,
+          "ci_low": 0.752,
+          "ci_high": 1.078,
+          "p": 0.25233
+        },
+        "rhr_interaction": {
+          "log_hr": 0.0273,
+          "se": 0.1342,
+          "hr": 1.028,
+          "ci_low": 0.79,
+          "ci_high": 1.337,
+          "p": 0.83855
+        },
+        "se_interaction_model_based": 0.1043,
+        "se_interaction_robust": 0.1342,
+        "e_value_rhr": {
+          "e_point": 1.13,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 6919
+      }
+    },
+    "arm6p_loss": {
+      "label": "Chromosome 6p arm-level loss",
+      "ow_os": {
+        "n_total": 9494,
+        "events_total": 5567,
+        "n_ici": 1155,
+        "events_ici": 805,
+        "n_non_ici": 8339,
+        "events_non_ici": 4762,
+        "hr_ici": {
+          "log_hr": 0.1173,
+          "se": 0.1007,
+          "hr": 1.124,
+          "ci_low": 0.923,
+          "ci_high": 1.37,
+          "p": 0.24385
+        },
+        "hr_non_ici": {
+          "log_hr": 0.0859,
+          "se": 0.1156,
+          "hr": 1.09,
+          "ci_low": 0.869,
+          "ci_high": 1.367,
+          "p": 0.45745
+        },
+        "rhr_interaction": {
+          "log_hr": 0.0315,
+          "se": 0.14,
+          "hr": 1.032,
+          "ci_low": 0.784,
+          "ci_high": 1.358,
+          "p": 0.82226
+        },
+        "se_interaction_model_based": 0.0961,
+        "se_interaction_robust": 0.14,
+        "e_value_rhr": {
+          "e_point": 1.14,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 9494
+      },
+      "unweighted_adj_os": {
+        "n_total": 15580,
+        "events_total": 8345,
+        "n_ici": 1198,
+        "events_ici": 831,
+        "n_non_ici": 14382,
+        "events_non_ici": 7514,
+        "hr_ici": {
+          "log_hr": 0.0462,
+          "se": 0.1029,
+          "hr": 1.047,
+          "ci_low": 0.856,
+          "ci_high": 1.281,
+          "p": 0.65359
+        },
+        "hr_non_ici": {
+          "log_hr": -0.1138,
+          "se": 0.0481,
+          "hr": 0.892,
+          "ci_low": 0.812,
+          "ci_high": 0.981,
+          "p": 0.01785
+        },
+        "rhr_interaction": {
+          "log_hr": 0.16,
+          "se": 0.1072,
+          "hr": 1.174,
+          "ci_low": 0.951,
+          "ci_high": 1.448,
+          "p": 0.13536
+        },
+        "se_interaction_model_based": 0.0927,
+        "se_interaction_robust": 0.1072,
+        "e_value_rhr": {
+          "e_point": 1.38,
+          "e_ci": 1.0
+        }
+      },
+      "ow_rwpfs": {
+        "n_total": 8707,
+        "events_total": 6990,
+        "n_ici": 1022,
+        "events_ici": 922,
+        "n_non_ici": 7685,
+        "events_non_ici": 6068,
+        "hr_ici": {
+          "log_hr": -0.0918,
+          "se": 0.0928,
+          "hr": 0.912,
+          "ci_low": 0.761,
+          "ci_high": 1.094,
+          "p": 0.32262
+        },
+        "hr_non_ici": {
+          "log_hr": -0.1082,
+          "se": 0.1408,
+          "hr": 0.897,
+          "ci_low": 0.681,
+          "ci_high": 1.183,
+          "p": 0.44212
+        },
+        "rhr_interaction": {
+          "log_hr": 0.0164,
+          "se": 0.1596,
+          "hr": 1.017,
+          "ci_low": 0.743,
+          "ci_high": 1.39,
+          "p": 0.91821
+        },
+        "se_interaction_model_based": 0.0902,
+        "se_interaction_robust": 0.1596,
+        "e_value_rhr": {
+          "e_point": 1.1,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 8707
+      }
+    },
+    "arm6p_with_loh": {
+      "label": "6p arm loss with HLA-I LOH",
+      "ow_os": {
+        "n_total": 7509,
+        "events_total": 4051,
+        "n_ici": 940,
+        "events_ici": 626,
+        "n_non_ici": 6569,
+        "events_non_ici": 3425,
+        "hr_ici": {
+          "log_hr": 0.049,
+          "se": 0.1214,
+          "hr": 1.05,
+          "ci_low": 0.828,
+          "ci_high": 1.332,
+          "p": 0.68623
+        },
+        "hr_non_ici": {
+          "log_hr": -0.0373,
+          "se": 0.133,
+          "hr": 0.963,
+          "ci_low": 0.742,
+          "ci_high": 1.25,
+          "p": 0.7791
+        },
+        "rhr_interaction": {
+          "log_hr": 0.0864,
+          "se": 0.171,
+          "hr": 1.09,
+          "ci_low": 0.78,
+          "ci_high": 1.524,
+          "p": 0.61348
+        },
+        "se_interaction_model_based": 0.1141,
+        "se_interaction_robust": 0.171,
+        "e_value_rhr": {
+          "e_point": 1.26,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 7509
+      },
+      "unweighted_adj_os": {
+        "n_total": 13141,
+        "events_total": 6545,
+        "n_ici": 983,
+        "events_ici": 652,
+        "n_non_ici": 12158,
+        "events_non_ici": 5893,
+        "hr_ici": {
+          "log_hr": -0.0097,
+          "se": 0.1189,
+          "hr": 0.99,
+          "ci_low": 0.784,
+          "ci_high": 1.25,
+          "p": 0.93505
+        },
+        "hr_non_ici": {
+          "log_hr": -0.1343,
+          "se": 0.0554,
+          "hr": 0.874,
+          "ci_low": 0.784,
+          "ci_high": 0.975,
+          "p": 0.01538
+        },
+        "rhr_interaction": {
+          "log_hr": 0.1246,
+          "se": 0.1237,
+          "hr": 1.133,
+          "ci_low": 0.889,
+          "ci_high": 1.443,
+          "p": 0.31399
+        },
+        "se_interaction_model_based": 0.1084,
+        "se_interaction_robust": 0.1237,
+        "e_value_rhr": {
+          "e_point": 1.33,
+          "e_ci": 1.0
+        }
+      },
+      "ow_rwpfs": {
+        "n_total": 6919,
+        "events_total": 5330,
+        "n_ici": 836,
+        "events_ici": 742,
+        "n_non_ici": 6083,
+        "events_non_ici": 4588,
+        "hr_ici": {
+          "log_hr": -0.1298,
+          "se": 0.1073,
+          "hr": 0.878,
+          "ci_low": 0.712,
+          "ci_high": 1.084,
+          "p": 0.22647
+        },
+        "hr_non_ici": {
+          "log_hr": -0.2161,
+          "se": 0.1666,
+          "hr": 0.806,
+          "ci_low": 0.581,
+          "ci_high": 1.117,
+          "p": 0.19467
+        },
+        "rhr_interaction": {
+          "log_hr": 0.0863,
+          "se": 0.1966,
+          "hr": 1.09,
+          "ci_low": 0.741,
+          "ci_high": 1.603,
+          "p": 0.66077
+        },
+        "se_interaction_model_based": 0.1042,
+        "se_interaction_robust": 0.1966,
+        "e_value_rhr": {
+          "e_point": 1.26,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 6919
+      }
+    }
+  },
+  "dose_and_focal_vs_arm6p": {
+    "loh_1_vs_0": {
+      "n_total": 8197,
+      "events_total": 4085,
+      "n_ici": 844,
+      "events_ici": 570,
+      "n_non_ici": 7353,
+      "events_non_ici": 3515,
+      "hr_ici": {
+        "log_hr": 0.0363,
+        "se": 0.1189,
+        "hr": 1.037,
+        "ci_low": 0.821,
+        "ci_high": 1.309,
+        "p": 0.76013
+      },
+      "hr_non_ici": {
+        "log_hr": -0.0531,
+        "se": 0.1583,
+        "hr": 0.948,
+        "ci_low": 0.695,
+        "ci_high": 1.293,
+        "p": 0.73718
+      },
+      "rhr_interaction": {
+        "log_hr": 0.0894,
+        "se": 0.1887,
+        "hr": 1.094,
+        "ci_low": 0.755,
+        "ci_high": 1.583,
+        "p": 0.6355
+      },
+      "se_interaction_model_based": 0.1124,
+      "se_interaction_robust": 0.1887,
+      "e_value_rhr": {
+        "e_point": 1.27,
+        "e_ci": 1.0
+      },
+      "n_rows_weighted": 8197
+    },
+    "loh_ge2_vs_0": {
+      "n_total": 9043,
+      "events_total": 4521,
+      "n_ici": 959,
+      "events_ici": 632,
+      "n_non_ici": 8084,
+      "events_non_ici": 3889,
+      "hr_ici": {
+        "log_hr": -0.1548,
+        "se": 0.1026,
+        "hr": 0.857,
+        "ci_low": 0.701,
+        "ci_high": 1.047,
+        "p": 0.13134
+      },
+      "hr_non_ici": {
+        "log_hr": 0.0533,
+        "se": 0.1026,
+        "hr": 1.055,
+        "ci_low": 0.863,
+        "ci_high": 1.29,
+        "p": 0.60359
+      },
+      "rhr_interaction": {
+        "log_hr": -0.208,
+        "se": 0.1353,
+        "hr": 0.812,
+        "ci_low": 0.623,
+        "ci_high": 1.059,
+        "p": 0.12419
+      },
+      "se_interaction_model_based": 0.0938,
+      "se_interaction_robust": 0.1353,
+      "e_value_rhr": {
+        "e_point": 1.46,
+        "e_ci": 1.0
+      },
+      "n_rows_weighted": 9043
+    },
+    "focal_loh_vs_clean_ref": {
+      "n_total": 6315,
+      "events_total": 3404,
+      "n_ici": 753,
+      "events_ici": 502,
+      "n_non_ici": 5562,
+      "events_non_ici": 2902,
+      "hr_ici": {
+        "log_hr": -0.1833,
+        "se": 0.1332,
+        "hr": 0.832,
+        "ci_low": 0.641,
+        "ci_high": 1.081,
+        "p": 0.16865
+      },
+      "hr_non_ici": {
+        "log_hr": -0.0699,
+        "se": 0.0992,
+        "hr": 0.932,
+        "ci_low": 0.768,
+        "ci_high": 1.133,
+        "p": 0.4809
+      },
+      "rhr_interaction": {
+        "log_hr": -0.1134,
+        "se": 0.1477,
+        "hr": 0.893,
+        "ci_low": 0.668,
+        "ci_high": 1.193,
+        "p": 0.44267
+      },
+      "se_interaction_model_based": 0.1174,
+      "se_interaction_robust": 0.1477,
+      "e_value_rhr": {
+        "e_point": 1.31,
+        "e_ci": 1.0
+      },
+      "n_rows_weighted": 6315
+    },
+    "arm6p_loss_vs_clean_ref": {
+      "n_total": 4952,
+      "events_total": 2904,
+      "n_ici": 754,
+      "events_ici": 502,
+      "n_non_ici": 4198,
+      "events_non_ici": 2402,
+      "hr_ici": {
+        "log_hr": 0.1161,
+        "se": 0.1213,
+        "hr": 1.123,
+        "ci_low": 0.885,
+        "ci_high": 1.425,
+        "p": 0.33865
+      },
+      "hr_non_ici": {
+        "log_hr": -0.1077,
+        "se": 0.1088,
+        "hr": 0.898,
+        "ci_low": 0.725,
+        "ci_high": 1.111,
+        "p": 0.32241
+      },
+      "rhr_interaction": {
+        "log_hr": 0.2237,
+        "se": 0.1414,
+        "hr": 1.251,
+        "ci_low": 0.948,
+        "ci_high": 1.65,
+        "p": 0.11369
+      },
+      "se_interaction_model_based": 0.1172,
+      "se_interaction_robust": 0.1414,
+      "e_value_rhr": {
+        "e_point": 1.48,
+        "e_ci": 1.0
+      },
+      "n_rows_weighted": 4952
+    },
+    "loh_crude": {
+      "n_total": 15292,
+      "events_total": 7796,
+      "n_ici": 1175,
+      "events_ici": 783,
+      "n_non_ici": 14117,
+      "events_non_ici": 7013,
+      "hr_ici": {
+        "log_hr": -0.0182,
+        "se": 0.079,
+        "hr": 0.982,
+        "ci_low": 0.841,
+        "ci_high": 1.146,
+        "p": 0.81762
+      },
+      "hr_non_ici": {
+        "log_hr": 0.0043,
+        "se": 0.0336,
+        "hr": 1.004,
+        "ci_low": 0.94,
+        "ci_high": 1.073,
+        "p": 0.89929
+      },
+      "rhr_interaction": {
+        "log_hr": -0.0225,
+        "se": 0.0822,
+        "hr": 0.978,
+        "ci_low": 0.832,
+        "ci_high": 1.149,
+        "p": 0.78445
+      },
+      "se_interaction_model_based": 0.0761,
+      "se_interaction_robust": 0.0822,
+      "e_value_rhr": {
+        "e_point": 1.12,
+        "e_ci": 1.0
+      }
+    },
+    "arm6p_crude": {
+      "n_total": 15918,
+      "events_total": 8495,
+      "n_ici": 1213,
+      "events_ici": 841,
+      "n_non_ici": 14705,
+      "events_non_ici": 7654,
+      "hr_ici": {
+        "log_hr": 0.1202,
+        "se": 0.0972,
+        "hr": 1.128,
+        "ci_low": 0.932,
+        "ci_high": 1.365,
+        "p": 0.21636
+      },
+      "hr_non_ici": {
+        "log_hr": 0.0279,
+        "se": 0.0429,
+        "hr": 1.028,
+        "ci_low": 0.945,
+        "ci_high": 1.119,
+        "p": 0.51624
+      },
+      "rhr_interaction": {
+        "log_hr": 0.0923,
+        "se": 0.1017,
+        "hr": 1.097,
+        "ci_low": 0.899,
+        "ci_high": 1.339,
+        "p": 0.36394
+      },
+      "se_interaction_model_based": 0.0924,
+      "se_interaction_robust": 0.1017,
+      "e_value_rhr": {
+        "e_point": 1.27,
+        "e_ci": 1.0
+      }
+    },
+    "loh_without_aneuploidy_adj": {
+      "n_total": 11163,
+      "events_total": 5857,
+      "n_ici": 1142,
+      "events_ici": 761,
+      "n_non_ici": 10021,
+      "events_non_ici": 5096,
+      "hr_ici": {
+        "log_hr": -0.0915,
+        "se": 0.085,
+        "hr": 0.913,
+        "ci_low": 0.773,
+        "ci_high": 1.078,
+        "p": 0.28156
+      },
+      "hr_non_ici": {
+        "log_hr": 0.0231,
+        "se": 0.086,
+        "hr": 1.023,
+        "ci_low": 0.865,
+        "ci_high": 1.211,
+        "p": 0.78829
+      },
+      "rhr_interaction": {
+        "log_hr": -0.1146,
+        "se": 0.1134,
+        "hr": 0.892,
+        "ci_low": 0.714,
+        "ci_high": 1.114,
+        "p": 0.3121
+      },
+      "se_interaction_model_based": 0.0785,
+      "se_interaction_robust": 0.1134,
+      "e_value_rhr": {
+        "e_point": 1.31,
+        "e_ci": 1.0
+      },
+      "n_rows_weighted": 11163
+    },
+    "arm6p_without_aneuploidy_adj": {
+      "n_total": 9647,
+      "events_total": 5652,
+      "n_ici": 1169,
+      "events_ici": 814,
+      "n_non_ici": 8478,
+      "events_non_ici": 4838,
+      "hr_ici": {
+        "log_hr": 0.1379,
+        "se": 0.1002,
+        "hr": 1.148,
+        "ci_low": 0.943,
+        "ci_high": 1.397,
+        "p": 0.16886
+      },
+      "hr_non_ici": {
+        "log_hr": 0.112,
+        "se": 0.1098,
+        "hr": 1.119,
+        "ci_low": 0.902,
+        "ci_high": 1.387,
+        "p": 0.30747
+      },
+      "rhr_interaction": {
+        "log_hr": 0.0259,
+        "se": 0.1357,
+        "hr": 1.026,
+        "ci_low": 0.787,
+        "ci_high": 1.339,
+        "p": 0.84872
+      },
+      "se_interaction_model_based": 0.0966,
+      "se_interaction_robust": 0.1357,
+      "e_value_rhr": {
+        "e_point": 1.13,
+        "e_ci": 1.0
+      },
+      "n_rows_weighted": 9647
+    }
+  },
+  "five_cancer_meta": {
+    "mean_hed_z": {
+      "per_cancer": {
+        "Non-Small Cell Lung Cancer": {
+          "n_total": 4593,
+          "events_total": 2974,
+          "n_ici": 1183,
+          "events_ici": 836,
+          "n_non_ici": 3410,
+          "events_non_ici": 2138,
+          "hr_ici": {
+            "log_hr": 0.0236,
+            "se": 0.0367,
+            "hr": 1.024,
+            "ci_low": 0.953,
+            "ci_high": 1.1,
+            "p": 0.51994
+          },
+          "hr_non_ici": {
+            "log_hr": 0.026,
+            "se": 0.0319,
+            "hr": 1.026,
+            "ci_low": 0.964,
+            "ci_high": 1.093,
+            "p": 0.41551
+          },
+          "rhr_interaction": {
+            "log_hr": -0.0024,
+            "se": 0.0445,
+            "hr": 0.998,
+            "ci_low": 0.914,
+            "ci_high": 1.088,
+            "p": 0.95745
+          },
+          "se_interaction_model_based": 0.0406,
+          "se_interaction_robust": 0.0445,
+          "e_value_rhr": {
+            "e_point": 1.03,
+            "e_ci": 1.0
+          },
+          "n_rows_weighted": 4593
+        },
+        "Colorectal Cancer": {
+          "n_total": 3899,
+          "events_total": 2233,
+          "n_ici": 91,
+          "events_ici": 40,
+          "n_non_ici": 3808,
+          "events_non_ici": 2193,
+          "hr_ici": {
+            "log_hr": -0.343,
+            "se": 0.2286,
+            "hr": 0.71,
+            "ci_low": 0.453,
+            "ci_high": 1.111,
+            "p": 0.13339
+          },
+          "hr_non_ici": {
+            "log_hr": -0.1529,
+            "se": 0.0995,
+            "hr": 0.858,
+            "ci_low": 0.706,
+            "ci_high": 1.043,
+            "p": 0.12439
+          },
+          "rhr_interaction": {
+            "log_hr": -0.1902,
+            "se": 0.2435,
+            "hr": 0.827,
+            "ci_low": 0.513,
+            "ci_high": 1.333,
+            "p": 0.4348
+          },
+          "se_interaction_model_based": 0.1536,
+          "se_interaction_robust": 0.2435,
+          "e_value_rhr": {
+            "e_point": 1.43,
+            "e_ci": 1.0
+          },
+          "n_rows_weighted": 3899
+        },
+        "Breast Cancer": {
+          "n_total": 3491,
+          "events_total": 1145,
+          "n_ici": 35,
+          "events_ici": 20,
+          "n_non_ici": 3456,
+          "events_non_ici": 1125,
+          "hr_ici": {
+            "log_hr": 0.1213,
+            "se": 0.2259,
+            "hr": 1.129,
+            "ci_low": 0.725,
+            "ci_high": 1.758,
+            "p": 0.59134
+          },
+          "hr_non_ici": {
+            "log_hr": 0.1061,
+            "se": 0.0948,
+            "hr": 1.112,
+            "ci_low": 0.923,
+            "ci_high": 1.339,
+            "p": 0.26332
+          },
+          "rhr_interaction": {
+            "log_hr": 0.0152,
+            "se": 0.2516,
+            "hr": 1.015,
+            "ci_low": 0.62,
+            "ci_high": 1.663,
+            "p": 0.95181
+          },
+          "se_interaction_model_based": 0.2155,
+          "se_interaction_robust": 0.2516,
+          "e_value_rhr": {
+            "e_point": 1.09,
+            "e_ci": 1.0
+          },
+          "n_rows_weighted": 3491
+        },
+        "Prostate Cancer": null,
+        "Pancreatic Cancer": null
+      },
+      "meta_hr_ici": {
+        "k": 3,
+        "log_hr": -0.0114,
+        "se": 0.0902,
+        "hr": 0.989,
+        "ci_low": 0.828,
+        "ci_high": 1.18,
+        "p": 0.89907,
+        "i2_pct": 26.6,
+        "tau2": 0.0097,
+        "q_p": 0.256
+      },
+      "meta_hr_non_ici": {
+        "k": 3,
+        "log_hr": 0.0053,
+        "se": 0.0576,
+        "hr": 1.005,
+        "ci_low": 0.898,
+        "ci_high": 1.125,
+        "p": 0.92706,
+        "i2_pct": 48.4,
+        "tau2": 0.0051,
+        "q_p": 0.144
+      },
+      "meta_rhr": {
+        "k": 3,
+        "log_hr": -0.0078,
+        "se": 0.0431,
+        "hr": 0.992,
+        "ci_low": 0.912,
+        "ci_high": 1.08,
+        "p": 0.85695,
+        "i2_pct": 0.0,
+        "tau2": 0.0,
+        "q_p": 0.7467
+      }
+    },
+    "hla_homozygous": {
+      "per_cancer": {
+        "Non-Small Cell Lung Cancer": {
+          "n_total": 4593,
+          "events_total": 2974,
+          "n_ici": 1183,
+          "events_ici": 836,
+          "n_non_ici": 3410,
+          "events_non_ici": 2138,
+          "hr_ici": {
+            "log_hr": 0.0282,
+            "se": 0.086,
+            "hr": 1.029,
+            "ci_low": 0.869,
+            "ci_high": 1.217,
+            "p": 0.7429
+          },
+          "hr_non_ici": {
+            "log_hr": -0.0874,
+            "se": 0.0811,
+            "hr": 0.916,
+            "ci_low": 0.782,
+            "ci_high": 1.074,
+            "p": 0.28141
+          },
+          "rhr_interaction": {
+            "log_hr": 0.1156,
+            "se": 0.107,
+            "hr": 1.123,
+            "ci_low": 0.91,
+            "ci_high": 1.384,
+            "p": 0.27993
+          },
+          "se_interaction_model_based": 0.0961,
+          "se_interaction_robust": 0.107,
+          "e_value_rhr": {
+            "e_point": 1.31,
+            "e_ci": 1.0
+          },
+          "n_rows_weighted": 4593
+        },
+        "Colorectal Cancer": {
+          "n_total": 3899,
+          "events_total": 2233,
+          "n_ici": 91,
+          "events_ici": 40,
+          "n_non_ici": 3808,
+          "events_non_ici": 2193,
+          "hr_ici": {
+            "log_hr": 0.7262,
+            "se": 0.5471,
+            "hr": 2.067,
+            "ci_low": 0.707,
+            "ci_high": 6.04,
+            "p": 0.18437
+          },
+          "hr_non_ici": {
+            "log_hr": 0.1759,
+            "se": 0.2075,
+            "hr": 1.192,
+            "ci_low": 0.794,
+            "ci_high": 1.791,
+            "p": 0.39649
+          },
+          "rhr_interaction": {
+            "log_hr": 0.5502,
+            "se": 0.5739,
+            "hr": 1.734,
+            "ci_low": 0.563,
+            "ci_high": 5.339,
+            "p": 0.33764
+          },
+          "se_interaction_model_based": 0.4067,
+          "se_interaction_robust": 0.5739,
+          "e_value_rhr": {
+            "e_point": 1.96,
+            "e_ci": 1.0
+          },
+          "n_rows_weighted": 3899
+        },
+        "Breast Cancer": {
+          "n_total": 3491,
+          "events_total": 1145,
+          "n_ici": 35,
+          "events_ici": 20,
+          "n_non_ici": 3456,
+          "events_non_ici": 1125,
+          "hr_ici": {
+            "log_hr": -0.14,
+            "se": 0.4787,
+            "hr": 0.869,
+            "ci_low": 0.34,
+            "ci_high": 2.222,
+            "p": 0.76998
+          },
+          "hr_non_ici": {
+            "log_hr": -0.377,
+            "se": 0.2341,
+            "hr": 0.686,
+            "ci_low": 0.434,
+            "ci_high": 1.085,
+            "p": 0.10729
+          },
+          "rhr_interaction": {
+            "log_hr": 0.237,
+            "se": 0.5338,
+            "hr": 1.268,
+            "ci_low": 0.445,
+            "ci_high": 3.608,
+            "p": 0.65698
+          },
+          "se_interaction_model_based": 0.474,
+          "se_interaction_robust": 0.5338,
+          "e_value_rhr": {
+            "e_point": 1.5,
+            "e_ci": 1.0
+          },
+          "n_rows_weighted": 3491
+        },
+        "Prostate Cancer": null,
+        "Pancreatic Cancer": null
+      },
+      "meta_hr_ici": {
+        "k": 3,
+        "log_hr": 0.0394,
+        "se": 0.0836,
+        "hr": 1.04,
+        "ci_low": 0.883,
+        "ci_high": 1.225,
+        "p": 0.63779,
+        "i2_pct": 0.0,
+        "tau2": 0.0,
+        "q_p": 0.4204
+      },
+      "meta_hr_non_ici": {
+        "k": 3,
+        "log_hr": -0.0825,
+        "se": 0.1158,
+        "hr": 0.921,
+        "ci_low": 0.734,
+        "ci_high": 1.155,
+        "p": 0.47617,
+        "i2_pct": 36.2,
+        "tau2": 0.0163,
+        "q_p": 0.2084
+      },
+      "meta_rhr": {
+        "k": 3,
+        "log_hr": 0.1342,
+        "se": 0.1032,
+        "hr": 1.144,
+        "ci_low": 0.934,
+        "ci_high": 1.4,
+        "p": 0.19351,
+        "i2_pct": 0.0,
+        "tau2": 0.0,
+        "q_p": 0.7435
+      }
+    },
+    "hla_loh_any": {
+      "per_cancer": {
+        "Non-Small Cell Lung Cancer": {
+          "n_total": 3845,
+          "events_total": 2411,
+          "n_ici": 1019,
+          "events_ici": 705,
+          "n_non_ici": 2826,
+          "events_non_ici": 1706,
+          "hr_ici": {
+            "log_hr": -0.0317,
+            "se": 0.0836,
+            "hr": 0.969,
+            "ci_low": 0.822,
+            "ci_high": 1.141,
+            "p": 0.70402
+          },
+          "hr_non_ici": {
+            "log_hr": 0.038,
+            "se": 0.0752,
+            "hr": 1.039,
+            "ci_low": 0.896,
+            "ci_high": 1.204,
+            "p": 0.61323
+          },
+          "rhr_interaction": {
+            "log_hr": -0.0698,
+            "se": 0.0996,
+            "hr": 0.933,
+            "ci_low": 0.767,
+            "ci_high": 1.134,
+            "p": 0.4834
+          },
+          "se_interaction_model_based": 0.0894,
+          "se_interaction_robust": 0.0996,
+          "e_value_rhr": {
+            "e_point": 1.23,
+            "e_ci": 1.0
+          },
+          "n_rows_weighted": 3845
+        },
+        "Colorectal Cancer": {
+          "n_total": 3266,
+          "events_total": 1779,
+          "n_ici": 77,
+          "events_ici": 28,
+          "n_non_ici": 3189,
+          "events_non_ici": 1751,
+          "hr_ici": {
+            "log_hr": 0.7173,
+            "se": 0.7233,
+            "hr": 2.049,
+            "ci_low": 0.496,
+            "ci_high": 8.456,
+            "p": 0.32137
+          },
+          "hr_non_ici": {
+            "log_hr": -0.067,
+            "se": 0.1926,
+            "hr": 0.935,
+            "ci_low": 0.641,
+            "ci_high": 1.364,
+            "p": 0.72812
+          },
+          "rhr_interaction": {
+            "log_hr": 0.7842,
+            "se": 0.7108,
+            "hr": 2.191,
+            "ci_low": 0.544,
+            "ci_high": 8.823,
+            "p": 0.26989
+          },
+          "se_interaction_model_based": 0.4124,
+          "se_interaction_robust": 0.7108,
+          "e_value_rhr": {
+            "e_point": 2.32,
+            "e_ci": 1.0
+          },
+          "n_rows_weighted": 3266
+        },
+        "Breast Cancer": {
+          "n_total": 3336,
+          "events_total": 1070,
+          "n_ici": 32,
+          "events_ici": 19,
+          "n_non_ici": 3304,
+          "events_non_ici": 1051,
+          "hr_ici": {
+            "log_hr": -1.1419,
+            "se": 0.6582,
+            "hr": 0.319,
+            "ci_low": 0.088,
+            "ci_high": 1.16,
+            "p": 0.08278
+          },
+          "hr_non_ici": {
+            "log_hr": -0.1063,
+            "se": 0.2184,
+            "hr": 0.899,
+            "ci_low": 0.586,
+            "ci_high": 1.379,
+            "p": 0.62628
+          },
+          "rhr_interaction": {
+            "log_hr": -1.0356,
+            "se": 0.6764,
+            "hr": 0.355,
+            "ci_low": 0.094,
+            "ci_high": 1.337,
+            "p": 0.12577
+          },
+          "se_interaction_model_based": 0.6163,
+          "se_interaction_robust": 0.6764,
+          "e_value_rhr": {
+            "e_point": 2.75,
+            "e_ci": 1.0
+          },
+          "n_rows_weighted": 3336
+        },
+        "Prostate Cancer": null,
+        "Pancreatic Cancer": null
+      },
+      "meta_hr_ici": {
+        "k": 3,
+        "log_hr": -0.1282,
+        "se": 0.3771,
+        "hr": 0.88,
+        "ci_low": 0.42,
+        "ci_high": 1.842,
+        "p": 0.73401,
+        "i2_pct": 48.8,
+        "tau2": 0.2311,
+        "q_p": 0.1417
+      },
+      "meta_hr_non_ici": {
+        "k": 3,
+        "log_hr": 0.0119,
+        "se": 0.0667,
+        "hr": 1.012,
+        "ci_low": 0.888,
+        "ci_high": 1.153,
+        "p": 0.85787,
+        "i2_pct": 0.0,
+        "tau2": 0.0,
+        "q_p": 0.7478
+      },
+      "meta_rhr": {
+        "k": 3,
+        "log_hr": -0.1024,
+        "se": 0.3494,
+        "hr": 0.903,
+        "ci_low": 0.455,
+        "ci_high": 1.79,
+        "p": 0.76951,
+        "i2_pct": 42.5,
+        "tau2": 0.1832,
+        "q_p": 0.1755
+      }
+    },
+    "arm6p_loss": {
+      "per_cancer": {
+        "Non-Small Cell Lung Cancer": {
+          "n_total": 4298,
+          "events_total": 2857,
+          "n_ici": 1055,
+          "events_ici": 758,
+          "n_non_ici": 3243,
+          "events_non_ici": 2099,
+          "hr_ici": {
+            "log_hr": 0.1132,
+            "se": 0.0995,
+            "hr": 1.12,
+            "ci_low": 0.921,
+            "ci_high": 1.361,
+            "p": 0.25535
+          },
+          "hr_non_ici": {
+            "log_hr": 0.0276,
+            "se": 0.0959,
+            "hr": 1.028,
+            "ci_low": 0.852,
+            "ci_high": 1.241,
+            "p": 0.77381
+          },
+          "rhr_interaction": {
+            "log_hr": 0.0856,
+            "se": 0.1208,
+            "hr": 1.089,
+            "ci_low": 0.86,
+            "ci_high": 1.38,
+            "p": 0.47824
+          },
+          "se_interaction_model_based": 0.1065,
+          "se_interaction_robust": 0.1208,
+          "e_value_rhr": {
+            "e_point": 1.26,
+            "e_ci": 1.0
+          },
+          "n_rows_weighted": 4298
+        },
+        "Colorectal Cancer": {
+          "n_total": 3713,
+          "events_total": 2156,
+          "n_ici": 86,
+          "events_ici": 38,
+          "n_non_ici": 3627,
+          "events_non_ici": 2118,
+          "hr_ici": {
+            "log_hr": 0.4703,
+            "se": 0.5858,
+            "hr": 1.601,
+            "ci_low": 0.508,
+            "ci_high": 5.045,
+            "p": 0.42204
+          },
+          "hr_non_ici": {
+            "log_hr": 0.057,
+            "se": 0.2464,
+            "hr": 1.059,
+            "ci_low": 0.653,
+            "ci_high": 1.716,
+            "p": 0.8169
+          },
+          "rhr_interaction": {
+            "log_hr": 0.4133,
+            "se": 0.5762,
+            "hr": 1.512,
+            "ci_low": 0.489,
+            "ci_high": 4.677,
+            "p": 0.47322
+          },
+          "se_interaction_model_based": 0.4076,
+          "se_interaction_robust": 0.5762,
+          "e_value_rhr": {
+            "e_point": 1.76,
+            "e_ci": 1.0
+          },
+          "n_rows_weighted": 3713
+        },
+        "Breast Cancer": null,
+        "Prostate Cancer": null,
+        "Pancreatic Cancer": null
+      },
+      "meta_hr_ici": {
+        "k": 2,
+        "log_hr": 0.1232,
+        "se": 0.0981,
+        "hr": 1.131,
+        "ci_low": 0.933,
+        "ci_high": 1.371,
+        "p": 0.20909,
+        "i2_pct": 0.0,
+        "tau2": 0.0,
+        "q_p": 0.5478
+      },
+      "meta_hr_non_ici": {
+        "k": 2,
+        "log_hr": 0.0315,
+        "se": 0.0894,
+        "hr": 1.032,
+        "ci_low": 0.866,
+        "ci_high": 1.23,
+        "p": 0.72476,
+        "i2_pct": 0.0,
+        "tau2": 0.0,
+        "q_p": 0.9115
+      },
+      "meta_rhr": {
+        "k": 2,
+        "log_hr": 0.0994,
+        "se": 0.1182,
+        "hr": 1.105,
+        "ci_low": 0.876,
+        "ci_high": 1.393,
+        "p": 0.40051,
+        "i2_pct": 0.0,
+        "tau2": 0.0,
+        "q_p": 0.5778
+      }
+    }
+  },
+  "tmb_stratified": {
+    "mean_hed_z": {
+      "tmb_lt10": {
+        "n_total": 6924,
+        "events_total": 3419,
+        "n_ici": 782,
+        "events_ici": 581,
+        "n_non_ici": 6142,
+        "events_non_ici": 2838,
+        "hr_ici": {
+          "log_hr": 0.0515,
+          "se": 0.0475,
+          "hr": 1.053,
+          "ci_low": 0.959,
+          "ci_high": 1.156,
+          "p": 0.27861
+        },
+        "hr_non_ici": {
+          "log_hr": 0.0549,
+          "se": 0.0374,
+          "hr": 1.056,
+          "ci_low": 0.982,
+          "ci_high": 1.137,
+          "p": 0.1422
+        },
+        "rhr_interaction": {
+          "log_hr": -0.0034,
+          "se": 0.0575,
+          "hr": 0.997,
+          "ci_low": 0.89,
+          "ci_high": 1.116,
+          "p": 0.95325
+        },
+        "se_interaction_model_based": 0.0461,
+        "se_interaction_robust": 0.0575,
+        "e_value_rhr": {
+          "e_point": 1.04,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 6924
+      },
+      "tmb_ge10": {
+        "n_total": 1475,
+        "events_total": 871,
+        "n_ici": 508,
+        "events_ici": 301,
+        "n_non_ici": 967,
+        "events_non_ici": 570,
+        "hr_ici": {
+          "log_hr": -0.0406,
+          "se": 0.0598,
+          "hr": 0.96,
+          "ci_low": 0.854,
+          "ci_high": 1.08,
+          "p": 0.49672
+        },
+        "hr_non_ici": {
+          "log_hr": -0.0619,
+          "se": 0.0712,
+          "hr": 0.94,
+          "ci_low": 0.818,
+          "ci_high": 1.081,
+          "p": 0.38462
+        },
+        "rhr_interaction": {
+          "log_hr": 0.0212,
+          "se": 0.0826,
+          "hr": 1.021,
+          "ci_low": 0.869,
+          "ci_high": 1.201,
+          "p": 0.79725
+        },
+        "se_interaction_model_based": 0.0746,
+        "se_interaction_robust": 0.0826,
+        "e_value_rhr": {
+          "e_point": 1.11,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 1475
+      }
+    },
+    "hla_homozygous": {
+      "tmb_lt10": {
+        "n_total": 6924,
+        "events_total": 3419,
+        "n_ici": 782,
+        "events_ici": 581,
+        "n_non_ici": 6142,
+        "events_non_ici": 2838,
+        "hr_ici": {
+          "log_hr": 0.0236,
+          "se": 0.1109,
+          "hr": 1.024,
+          "ci_low": 0.824,
+          "ci_high": 1.273,
+          "p": 0.83174
+        },
+        "hr_non_ici": {
+          "log_hr": -0.2664,
+          "se": 0.092,
+          "hr": 0.766,
+          "ci_low": 0.64,
+          "ci_high": 0.918,
+          "p": 0.0038
+        },
+        "rhr_interaction": {
+          "log_hr": 0.29,
+          "se": 0.1354,
+          "hr": 1.336,
+          "ci_low": 1.025,
+          "ci_high": 1.742,
+          "p": 0.0322
+        },
+        "se_interaction_model_based": 0.1087,
+        "se_interaction_robust": 0.1354,
+        "e_value_rhr": {
+          "e_point": 1.58,
+          "e_ci": 1.12
+        },
+        "n_rows_weighted": 6924
+      },
+      "tmb_ge10": {
+        "n_total": 1475,
+        "events_total": 871,
+        "n_ici": 508,
+        "events_ici": 301,
+        "n_non_ici": 967,
+        "events_non_ici": 570,
+        "hr_ici": {
+          "log_hr": 0.0181,
+          "se": 0.1443,
+          "hr": 1.018,
+          "ci_low": 0.768,
+          "ci_high": 1.351,
+          "p": 0.89989
+        },
+        "hr_non_ici": {
+          "log_hr": 0.2641,
+          "se": 0.1457,
+          "hr": 1.302,
+          "ci_low": 0.979,
+          "ci_high": 1.733,
+          "p": 0.0698
+        },
+        "rhr_interaction": {
+          "log_hr": -0.246,
+          "se": 0.1804,
+          "hr": 0.782,
+          "ci_low": 0.549,
+          "ci_high": 1.114,
+          "p": 0.17261
+        },
+        "se_interaction_model_based": 0.1721,
+        "se_interaction_robust": 0.1804,
+        "e_value_rhr": {
+          "e_point": 1.52,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 1475
+      }
+    },
+    "hla_loh_any": {
+      "tmb_lt10": {
+        "n_total": 6177,
+        "events_total": 2902,
+        "n_ici": 671,
+        "events_ici": 490,
+        "n_non_ici": 5506,
+        "events_non_ici": 2412,
+        "hr_ici": {
+          "log_hr": -0.0723,
+          "se": 0.1158,
+          "hr": 0.93,
+          "ci_low": 0.741,
+          "ci_high": 1.167,
+          "p": 0.53214
+        },
+        "hr_non_ici": {
+          "log_hr": -0.0222,
+          "se": 0.1169,
+          "hr": 0.978,
+          "ci_low": 0.778,
+          "ci_high": 1.23,
+          "p": 0.8494
+        },
+        "rhr_interaction": {
+          "log_hr": -0.0502,
+          "se": 0.1526,
+          "hr": 0.951,
+          "ci_low": 0.705,
+          "ci_high": 1.283,
+          "p": 0.74249
+        },
+        "se_interaction_model_based": 0.1028,
+        "se_interaction_robust": 0.1526,
+        "e_value_rhr": {
+          "e_point": 1.19,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 6177
+      },
+      "tmb_ge10": {
+        "n_total": 1264,
+        "events_total": 710,
+        "n_ici": 442,
+        "events_ici": 252,
+        "n_non_ici": 822,
+        "events_non_ici": 458,
+        "hr_ici": {
+          "log_hr": 0.1104,
+          "se": 0.1399,
+          "hr": 1.117,
+          "ci_low": 0.849,
+          "ci_high": 1.469,
+          "p": 0.43023
+        },
+        "hr_non_ici": {
+          "log_hr": -0.0489,
+          "se": 0.1447,
+          "hr": 0.952,
+          "ci_low": 0.717,
+          "ci_high": 1.265,
+          "p": 0.73528
+        },
+        "rhr_interaction": {
+          "log_hr": 0.1593,
+          "se": 0.1695,
+          "hr": 1.173,
+          "ci_low": 0.841,
+          "ci_high": 1.635,
+          "p": 0.34732
+        },
+        "se_interaction_model_based": 0.1611,
+        "se_interaction_robust": 0.1695,
+        "e_value_rhr": {
+          "e_point": 1.38,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 1264
+      }
+    }
+  },
+  "sensitivity_suite": {
+    "mean_hed_z": {
+      "line1_only": {
+        "n_total": 2895,
+        "events_total": 1549,
+        "n_ici": 496,
+        "events_ici": 335,
+        "n_non_ici": 2399,
+        "events_non_ici": 1214,
+        "hr_ici": {
+          "log_hr": 0.015,
+          "se": 0.0663,
+          "hr": 1.015,
+          "ci_low": 0.891,
+          "ci_high": 1.156,
+          "p": 0.82148
+        },
+        "hr_non_ici": {
+          "log_hr": 0.0079,
+          "se": 0.0414,
+          "hr": 1.008,
+          "ci_low": 0.929,
+          "ci_high": 1.093,
+          "p": 0.84853
+        },
+        "rhr_interaction": {
+          "log_hr": 0.0071,
+          "se": 0.0783,
+          "hr": 1.007,
+          "ci_low": 0.864,
+          "ci_high": 1.174,
+          "p": 0.92817
+        },
+        "se_interaction_model_based": 0.0685,
+        "se_interaction_robust": 0.0783,
+        "e_value_rhr": {
+          "e_point": 1.06,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 2895
+      },
+      "line2_only": {
+        "n_total": 5086,
+        "events_total": 2585,
+        "n_ici": 567,
+        "events_ici": 396,
+        "n_non_ici": 4519,
+        "events_non_ici": 2189,
+        "hr_ici": {
+          "log_hr": -0.0248,
+          "se": 0.053,
+          "hr": 0.975,
+          "ci_low": 0.879,
+          "ci_high": 1.082,
+          "p": 0.6396
+        },
+        "hr_non_ici": {
+          "log_hr": 0.0052,
+          "se": 0.0576,
+          "hr": 1.005,
+          "ci_low": 0.898,
+          "ci_high": 1.125,
+          "p": 0.92821
+        },
+        "rhr_interaction": {
+          "log_hr": -0.03,
+          "se": 0.0793,
+          "hr": 0.97,
+          "ci_low": 0.831,
+          "ci_high": 1.134,
+          "p": 0.70504
+        },
+        "se_interaction_model_based": 0.0534,
+        "se_interaction_robust": 0.0793,
+        "e_value_rhr": {
+          "e_point": 1.14,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 5086
+      },
+      "line3_only": {
+        "n_total": 4756,
+        "events_total": 2855,
+        "n_ici": 258,
+        "events_ici": 173,
+        "n_non_ici": 4498,
+        "events_non_ici": 2682,
+        "hr_ici": {
+          "log_hr": 0.0697,
+          "se": 0.0796,
+          "hr": 1.072,
+          "ci_low": 0.917,
+          "ci_high": 1.253,
+          "p": 0.38166
+        },
+        "hr_non_ici": {
+          "log_hr": -0.0564,
+          "se": 0.05,
+          "hr": 0.945,
+          "ci_low": 0.857,
+          "ci_high": 1.042,
+          "p": 0.25866
+        },
+        "rhr_interaction": {
+          "log_hr": 0.1261,
+          "se": 0.0943,
+          "hr": 1.134,
+          "ci_low": 0.943,
+          "ci_high": 1.365,
+          "p": 0.18097
+        },
+        "se_interaction_model_based": 0.0723,
+        "se_interaction_robust": 0.0943,
+        "e_value_rhr": {
+          "e_point": 1.33,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 4756
+      },
+      "high_purity_ge030": {
+        "n_total": 8354,
+        "events_total": 4401,
+        "n_ici": 836,
+        "events_ici": 590,
+        "n_non_ici": 7518,
+        "events_non_ici": 3811,
+        "hr_ici": {
+          "log_hr": 0.0076,
+          "se": 0.0429,
+          "hr": 1.008,
+          "ci_low": 0.926,
+          "ci_high": 1.096,
+          "p": 0.85965
+        },
+        "hr_non_ici": {
+          "log_hr": -0.011,
+          "se": 0.0543,
+          "hr": 0.989,
+          "ci_low": 0.889,
+          "ci_high": 1.1,
+          "p": 0.84014
+        },
+        "rhr_interaction": {
+          "log_hr": 0.0185,
+          "se": 0.0646,
+          "hr": 1.019,
+          "ci_low": 0.897,
+          "ci_high": 1.156,
+          "p": 0.77432
+        },
+        "se_interaction_model_based": 0.0422,
+        "se_interaction_robust": 0.0646,
+        "e_value_rhr": {
+          "e_point": 1.11,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 8354
+      },
+      "mss_only_excl_msih": {
+        "n_total": 9570,
+        "events_total": 4996,
+        "n_ici": 1226,
+        "events_ici": 861,
+        "n_non_ici": 8344,
+        "events_non_ici": 4135,
+        "hr_ici": {
+          "log_hr": 0.0263,
+          "se": 0.0369,
+          "hr": 1.027,
+          "ci_low": 0.955,
+          "ci_high": 1.104,
+          "p": 0.47672
+        },
+        "hr_non_ici": {
+          "log_hr": 0.0364,
+          "se": 0.0334,
+          "hr": 1.037,
+          "ci_low": 0.971,
+          "ci_high": 1.107,
+          "p": 0.275
+        },
+        "rhr_interaction": {
+          "log_hr": -0.0101,
+          "se": 0.0475,
+          "hr": 0.99,
+          "ci_low": 0.902,
+          "ci_high": 1.086,
+          "p": 0.83117
+        },
+        "se_interaction_model_based": 0.0375,
+        "se_interaction_robust": 0.0475,
+        "e_value_rhr": {
+          "e_point": 1.08,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 9570
+      },
+      "mono_ici_vs_non_ici": {
+        "n_total": 8038,
+        "events_total": 4870,
+        "n_ici": 820,
+        "events_ici": 539,
+        "n_non_ici": 7218,
+        "events_non_ici": 4331,
+        "hr_ici": {
+          "log_hr": 0.0705,
+          "se": 0.0472,
+          "hr": 1.073,
+          "ci_low": 0.978,
+          "ci_high": 1.177,
+          "p": 0.13495
+        },
+        "hr_non_ici": {
+          "log_hr": -0.0633,
+          "se": 0.0524,
+          "hr": 0.939,
+          "ci_low": 0.847,
+          "ci_high": 1.04,
+          "p": 0.22708
+        },
+        "rhr_interaction": {
+          "log_hr": 0.1338,
+          "se": 0.0654,
+          "hr": 1.143,
+          "ci_low": 1.006,
+          "ci_high": 1.299,
+          "p": 0.0406
+        },
+        "se_interaction_model_based": 0.0462,
+        "se_interaction_robust": 0.0654,
+        "e_value_rhr": {
+          "e_point": 1.34,
+          "e_ci": 1.06
+        },
+        "n_rows_weighted": 8038
+      },
+      "combo_ici_vs_non_ici": {
+        "n_total": 5660,
+        "events_total": 3003,
+        "n_ici": 458,
+        "events_ici": 338,
+        "n_non_ici": 5202,
+        "events_non_ici": 2665,
+        "hr_ici": {
+          "log_hr": -0.0498,
+          "se": 0.0589,
+          "hr": 0.951,
+          "ci_low": 0.848,
+          "ci_high": 1.068,
+          "p": 0.39768
+        },
+        "hr_non_ici": {
+          "log_hr": 0.0824,
+          "se": 0.0394,
+          "hr": 1.086,
+          "ci_low": 1.005,
+          "ci_high": 1.173,
+          "p": 0.03656
+        },
+        "rhr_interaction": {
+          "log_hr": -0.1322,
+          "se": 0.0694,
+          "hr": 0.876,
+          "ci_low": 0.765,
+          "ci_high": 1.004,
+          "p": 0.05692
+        },
+        "se_interaction_model_based": 0.0601,
+        "se_interaction_robust": 0.0694,
+        "e_value_rhr": {
+          "e_point": 1.34,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 5660
+      },
+      "ancestry_eur": {
+        "n_total": 7307,
+        "events_total": 4237,
+        "n_ici": 1038,
+        "events_ici": 728,
+        "n_non_ici": 6269,
+        "events_non_ici": 3509,
+        "hr_ici": {
+          "log_hr": 0.0555,
+          "se": 0.0405,
+          "hr": 1.057,
+          "ci_low": 0.976,
+          "ci_high": 1.144,
+          "p": 0.17053
+        },
+        "hr_non_ici": {
+          "log_hr": -0.0298,
+          "se": 0.0461,
+          "hr": 0.971,
+          "ci_low": 0.887,
+          "ci_high": 1.062,
+          "p": 0.51757
+        },
+        "rhr_interaction": {
+          "log_hr": 0.0854,
+          "se": 0.0576,
+          "hr": 1.089,
+          "ci_low": 0.973,
+          "ci_high": 1.219,
+          "p": 0.13841
+        },
+        "se_interaction_model_based": 0.041,
+        "se_interaction_robust": 0.0576,
+        "e_value_rhr": {
+          "e_point": 1.26,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 7307
+      },
+      "ancestry_eas": null,
+      "ancestry_afr": null,
+      "ipcw_crossover_line1": {
+        "n_total": 2895,
+        "events_total": 1227,
+        "n_ici": 496,
+        "events_ici": 335,
+        "n_non_ici": 2399,
+        "events_non_ici": 892,
+        "hr_ici": {
+          "log_hr": -0.0002,
+          "se": 0.0657,
+          "hr": 1.0,
+          "ci_low": 0.879,
+          "ci_high": 1.137,
+          "p": 0.99722
+        },
+        "hr_non_ici": {
+          "log_hr": 0.0158,
+          "se": 0.0551,
+          "hr": 1.016,
+          "ci_low": 0.912,
+          "ci_high": 1.132,
+          "p": 0.7747
+        },
+        "rhr_interaction": {
+          "log_hr": -0.016,
+          "se": 0.085,
+          "hr": 0.984,
+          "ci_low": 0.833,
+          "ci_high": 1.163,
+          "p": 0.85081
+        },
+        "se_interaction_model_based": 0.0721,
+        "se_interaction_robust": 0.085,
+        "e_value_rhr": {
+          "e_point": 1.1,
+          "e_ci": 1.0
+        }
+      },
+      "legacy_asymmetric_index": {
+        "n_total": 15723,
+        "events_total": 8350,
+        "n_ici": 2417,
+        "events_ici": 1743,
+        "n_non_ici": 13306,
+        "events_non_ici": 6607,
+        "hr_ici": {
+          "log_hr": 0.0125,
+          "se": 0.0234,
+          "hr": 1.013,
+          "ci_low": 0.967,
+          "ci_high": 1.06,
+          "p": 0.59386
+        },
+        "hr_non_ici": {
+          "log_hr": 0.0252,
+          "se": 0.0171,
+          "hr": 1.026,
+          "ci_low": 0.992,
+          "ci_high": 1.06,
+          "p": 0.13976
+        },
+        "rhr_interaction": {
+          "log_hr": -0.0127,
+          "se": 0.0289,
+          "hr": 0.987,
+          "ci_low": 0.933,
+          "ci_high": 1.045,
+          "p": 0.66021
+        },
+        "se_interaction_model_based": 0.0274,
+        "se_interaction_robust": 0.0289,
+        "e_value_rhr": {
+          "e_point": 1.09,
+          "e_ci": 1.0
+        }
+      }
+    },
+    "hla_homozygous": {
+      "line1_only": {
+        "n_total": 2895,
+        "events_total": 1549,
+        "n_ici": 496,
+        "events_ici": 335,
+        "n_non_ici": 2399,
+        "events_non_ici": 1214,
+        "hr_ici": {
+          "log_hr": -0.057,
+          "se": 0.1434,
+          "hr": 0.945,
+          "ci_low": 0.713,
+          "ci_high": 1.251,
+          "p": 0.69121
+        },
+        "hr_non_ici": {
+          "log_hr": -0.0344,
+          "se": 0.1028,
+          "hr": 0.966,
+          "ci_low": 0.79,
+          "ci_high": 1.182,
+          "p": 0.73833
+        },
+        "rhr_interaction": {
+          "log_hr": -0.0226,
+          "se": 0.1742,
+          "hr": 0.978,
+          "ci_low": 0.695,
+          "ci_high": 1.375,
+          "p": 0.89676
+        },
+        "se_interaction_model_based": 0.1587,
+        "se_interaction_robust": 0.1742,
+        "e_value_rhr": {
+          "e_point": 1.12,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 2895
+      },
+      "line2_only": {
+        "n_total": 5086,
+        "events_total": 2585,
+        "n_ici": 567,
+        "events_ici": 396,
+        "n_non_ici": 4519,
+        "events_non_ici": 2189,
+        "hr_ici": {
+          "log_hr": 0.2205,
+          "se": 0.128,
+          "hr": 1.247,
+          "ci_low": 0.97,
+          "ci_high": 1.602,
+          "p": 0.08498
+        },
+        "hr_non_ici": {
+          "log_hr": -0.1459,
+          "se": 0.1136,
+          "hr": 0.864,
+          "ci_low": 0.692,
+          "ci_high": 1.08,
+          "p": 0.19884
+        },
+        "rhr_interaction": {
+          "log_hr": 0.3664,
+          "se": 0.1715,
+          "hr": 1.443,
+          "ci_low": 1.031,
+          "ci_high": 2.019,
+          "p": 0.03267
+        },
+        "se_interaction_model_based": 0.1275,
+        "se_interaction_robust": 0.1715,
+        "e_value_rhr": {
+          "e_point": 1.69,
+          "e_ci": 1.14
+        },
+        "n_rows_weighted": 5086
+      },
+      "line3_only": {
+        "n_total": 4756,
+        "events_total": 2855,
+        "n_ici": 258,
+        "events_ici": 173,
+        "n_non_ici": 4498,
+        "events_non_ici": 2682,
+        "hr_ici": {
+          "log_hr": -0.1067,
+          "se": 0.2015,
+          "hr": 0.899,
+          "ci_low": 0.606,
+          "ci_high": 1.334,
+          "p": 0.59653
+        },
+        "hr_non_ici": {
+          "log_hr": 0.0951,
+          "se": 0.1191,
+          "hr": 1.1,
+          "ci_low": 0.871,
+          "ci_high": 1.389,
+          "p": 0.42448
+        },
+        "rhr_interaction": {
+          "log_hr": -0.2018,
+          "se": 0.233,
+          "hr": 0.817,
+          "ci_low": 0.518,
+          "ci_high": 1.29,
+          "p": 0.38633
+        },
+        "se_interaction_model_based": 0.1752,
+        "se_interaction_robust": 0.233,
+        "e_value_rhr": {
+          "e_point": 1.45,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 4756
+      },
+      "high_purity_ge030": {
+        "n_total": 8354,
+        "events_total": 4401,
+        "n_ici": 836,
+        "events_ici": 590,
+        "n_non_ici": 7518,
+        "events_non_ici": 3811,
+        "hr_ici": {
+          "log_hr": 0.0569,
+          "se": 0.1065,
+          "hr": 1.059,
+          "ci_low": 0.859,
+          "ci_high": 1.304,
+          "p": 0.59285
+        },
+        "hr_non_ici": {
+          "log_hr": 0.0124,
+          "se": 0.1171,
+          "hr": 1.012,
+          "ci_low": 0.805,
+          "ci_high": 1.274,
+          "p": 0.91572
+        },
+        "rhr_interaction": {
+          "log_hr": 0.0445,
+          "se": 0.145,
+          "hr": 1.046,
+          "ci_low": 0.787,
+          "ci_high": 1.389,
+          "p": 0.75867
+        },
+        "se_interaction_model_based": 0.101,
+        "se_interaction_robust": 0.145,
+        "e_value_rhr": {
+          "e_point": 1.18,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 8354
+      },
+      "mss_only_excl_msih": {
+        "n_total": 9570,
+        "events_total": 4996,
+        "n_ici": 1226,
+        "events_ici": 861,
+        "n_non_ici": 8344,
+        "events_non_ici": 4135,
+        "hr_ici": {
+          "log_hr": 0.0418,
+          "se": 0.0861,
+          "hr": 1.043,
+          "ci_low": 0.881,
+          "ci_high": 1.234,
+          "p": 0.62739
+        },
+        "hr_non_ici": {
+          "log_hr": -0.1273,
+          "se": 0.0821,
+          "hr": 0.88,
+          "ci_low": 0.75,
+          "ci_high": 1.034,
+          "p": 0.12076
+        },
+        "rhr_interaction": {
+          "log_hr": 0.1691,
+          "se": 0.1138,
+          "hr": 1.184,
+          "ci_low": 0.947,
+          "ci_high": 1.48,
+          "p": 0.13732
+        },
+        "se_interaction_model_based": 0.0877,
+        "se_interaction_robust": 0.1138,
+        "e_value_rhr": {
+          "e_point": 1.4,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 9570
+      },
+      "mono_ici_vs_non_ici": {
+        "n_total": 8038,
+        "events_total": 4870,
+        "n_ici": 820,
+        "events_ici": 539,
+        "n_non_ici": 7218,
+        "events_non_ici": 4331,
+        "hr_ici": {
+          "log_hr": -0.0678,
+          "se": 0.1132,
+          "hr": 0.934,
+          "ci_low": 0.749,
+          "ci_high": 1.166,
+          "p": 0.54886
+        },
+        "hr_non_ici": {
+          "log_hr": 0.1153,
+          "se": 0.1165,
+          "hr": 1.122,
+          "ci_low": 0.893,
+          "ci_high": 1.41,
+          "p": 0.32219
+        },
+        "rhr_interaction": {
+          "log_hr": -0.1831,
+          "se": 0.1532,
+          "hr": 0.833,
+          "ci_low": 0.617,
+          "ci_high": 1.124,
+          "p": 0.23195
+        },
+        "se_interaction_model_based": 0.1094,
+        "se_interaction_robust": 0.1532,
+        "e_value_rhr": {
+          "e_point": 1.42,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 8038
+      },
+      "combo_ici_vs_non_ici": {
+        "n_total": 5660,
+        "events_total": 3003,
+        "n_ici": 458,
+        "events_ici": 338,
+        "n_non_ici": 5202,
+        "events_non_ici": 2665,
+        "hr_ici": {
+          "log_hr": 0.0793,
+          "se": 0.1328,
+          "hr": 1.083,
+          "ci_low": 0.835,
+          "ci_high": 1.404,
+          "p": 0.55017
+        },
+        "hr_non_ici": {
+          "log_hr": -0.2632,
+          "se": 0.0893,
+          "hr": 0.769,
+          "ci_low": 0.645,
+          "ci_high": 0.916,
+          "p": 0.00321
+        },
+        "rhr_interaction": {
+          "log_hr": 0.3425,
+          "se": 0.1564,
+          "hr": 1.408,
+          "ci_low": 1.037,
+          "ci_high": 1.914,
+          "p": 0.02856
+        },
+        "se_interaction_model_based": 0.1387,
+        "se_interaction_robust": 0.1564,
+        "e_value_rhr": {
+          "e_point": 1.66,
+          "e_ci": 1.15
+        },
+        "n_rows_weighted": 5660
+      },
+      "ancestry_eur": {
+        "n_total": 7307,
+        "events_total": 4237,
+        "n_ici": 1038,
+        "events_ici": 728,
+        "n_non_ici": 6269,
+        "events_non_ici": 3509,
+        "hr_ici": {
+          "log_hr": -0.0435,
+          "se": 0.096,
+          "hr": 0.957,
+          "ci_low": 0.793,
+          "ci_high": 1.156,
+          "p": 0.65068
+        },
+        "hr_non_ici": {
+          "log_hr": 0.0693,
+          "se": 0.1098,
+          "hr": 1.072,
+          "ci_low": 0.864,
+          "ci_high": 1.329,
+          "p": 0.52786
+        },
+        "rhr_interaction": {
+          "log_hr": -0.1128,
+          "se": 0.1379,
+          "hr": 0.893,
+          "ci_low": 0.682,
+          "ci_high": 1.171,
+          "p": 0.41352
+        },
+        "se_interaction_model_based": 0.0976,
+        "se_interaction_robust": 0.1379,
+        "e_value_rhr": {
+          "e_point": 1.31,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 7307
+      },
+      "ancestry_eas": null,
+      "ancestry_afr": null,
+      "ipcw_crossover_line1": {
+        "n_total": 2895,
+        "events_total": 1227,
+        "n_ici": 496,
+        "events_ici": 335,
+        "n_non_ici": 2399,
+        "events_non_ici": 892,
+        "hr_ici": {
+          "log_hr": -0.0284,
+          "se": 0.1413,
+          "hr": 0.972,
+          "ci_low": 0.737,
+          "ci_high": 1.282,
+          "p": 0.84088
+        },
+        "hr_non_ici": {
+          "log_hr": -0.0619,
+          "se": 0.1416,
+          "hr": 0.94,
+          "ci_low": 0.712,
+          "ci_high": 1.241,
+          "p": 0.66214
+        },
+        "rhr_interaction": {
+          "log_hr": 0.0335,
+          "se": 0.1967,
+          "hr": 1.034,
+          "ci_low": 0.703,
+          "ci_high": 1.52,
+          "p": 0.86472
+        },
+        "se_interaction_model_based": 0.1671,
+        "se_interaction_robust": 0.1967,
+        "e_value_rhr": {
+          "e_point": 1.15,
+          "e_ci": 1.0
+        }
+      },
+      "legacy_asymmetric_index": {
+        "n_total": 15723,
+        "events_total": 8350,
+        "n_ici": 2417,
+        "events_ici": 1743,
+        "n_non_ici": 13306,
+        "events_non_ici": 6607,
+        "hr_ici": {
+          "log_hr": 0.0163,
+          "se": 0.0563,
+          "hr": 1.016,
+          "ci_low": 0.91,
+          "ci_high": 1.135,
+          "p": 0.77236
+        },
+        "hr_non_ici": {
+          "log_hr": -0.0538,
+          "se": 0.0463,
+          "hr": 0.948,
+          "ci_low": 0.865,
+          "ci_high": 1.038,
+          "p": 0.24526
+        },
+        "rhr_interaction": {
+          "log_hr": 0.0701,
+          "se": 0.0721,
+          "hr": 1.073,
+          "ci_low": 0.931,
+          "ci_high": 1.235,
+          "p": 0.33078
+        },
+        "se_interaction_model_based": 0.0654,
+        "se_interaction_robust": 0.0721,
+        "e_value_rhr": {
+          "e_point": 1.23,
+          "e_ci": 1.0
+        }
+      }
+    },
+    "hla_loh_any": {
+      "line1_only": {
+        "n_total": 2531,
+        "events_total": 1284,
+        "n_ici": 459,
+        "events_ici": 306,
+        "n_non_ici": 2072,
+        "events_non_ici": 978,
+        "hr_ici": {
+          "log_hr": 0.0075,
+          "se": 0.1213,
+          "hr": 1.007,
+          "ci_low": 0.794,
+          "ci_high": 1.278,
+          "p": 0.95091
+        },
+        "hr_non_ici": {
+          "log_hr": -0.0692,
+          "se": 0.0932,
+          "hr": 0.933,
+          "ci_low": 0.777,
+          "ci_high": 1.12,
+          "p": 0.45791
+        },
+        "rhr_interaction": {
+          "log_hr": 0.0766,
+          "se": 0.1494,
+          "hr": 1.08,
+          "ci_low": 0.806,
+          "ci_high": 1.447,
+          "p": 0.60808
+        },
+        "se_interaction_model_based": 0.1353,
+        "se_interaction_robust": 0.1494,
+        "e_value_rhr": {
+          "e_point": 1.24,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 2531
+      },
+      "line2_only": {
+        "n_total": 4437,
+        "events_total": 2129,
+        "n_ici": 468,
+        "events_ici": 315,
+        "n_non_ici": 3969,
+        "events_non_ici": 1814,
+        "hr_ici": {
+          "log_hr": -0.1184,
+          "se": 0.1367,
+          "hr": 0.888,
+          "ci_low": 0.68,
+          "ci_high": 1.161,
+          "p": 0.38657
+        },
+        "hr_non_ici": {
+          "log_hr": 0.0442,
+          "se": 0.1244,
+          "hr": 1.045,
+          "ci_low": 0.819,
+          "ci_high": 1.334,
+          "p": 0.72245
+        },
+        "rhr_interaction": {
+          "log_hr": -0.1626,
+          "se": 0.1816,
+          "hr": 0.85,
+          "ci_low": 0.595,
+          "ci_high": 1.213,
+          "p": 0.37059
+        },
+        "se_interaction_model_based": 0.1239,
+        "se_interaction_robust": 0.1816,
+        "e_value_rhr": {
+          "e_point": 1.39,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 4437
+      },
+      "line3_only": {
+        "n_total": 4187,
+        "events_total": 2442,
+        "n_ici": 213,
+        "events_ici": 139,
+        "n_non_ici": 3974,
+        "events_non_ici": 2303,
+        "hr_ici": {
+          "log_hr": -0.035,
+          "se": 0.2063,
+          "hr": 0.966,
+          "ci_low": 0.644,
+          "ci_high": 1.447,
+          "p": 0.86519
+        },
+        "hr_non_ici": {
+          "log_hr": -0.0272,
+          "se": 0.125,
+          "hr": 0.973,
+          "ci_low": 0.762,
+          "ci_high": 1.243,
+          "p": 0.82779
+        },
+        "rhr_interaction": {
+          "log_hr": -0.0078,
+          "se": 0.2258,
+          "hr": 0.992,
+          "ci_low": 0.637,
+          "ci_high": 1.545,
+          "p": 0.97233
+        },
+        "se_interaction_model_based": 0.1768,
+        "se_interaction_robust": 0.2258,
+        "e_value_rhr": {
+          "e_point": 1.07,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 4187
+      },
+      "high_purity_ge030": {
+        "n_total": 7465,
+        "events_total": 3737,
+        "n_ici": 739,
+        "events_ici": 506,
+        "n_non_ici": 6726,
+        "events_non_ici": 3231,
+        "hr_ici": {
+          "log_hr": 0.0587,
+          "se": 0.1074,
+          "hr": 1.06,
+          "ci_low": 0.859,
+          "ci_high": 1.309,
+          "p": 0.58481
+        },
+        "hr_non_ici": {
+          "log_hr": -0.0678,
+          "se": 0.1095,
+          "hr": 0.934,
+          "ci_low": 0.754,
+          "ci_high": 1.158,
+          "p": 0.53613
+        },
+        "rhr_interaction": {
+          "log_hr": 0.1265,
+          "se": 0.1423,
+          "hr": 1.135,
+          "ci_low": 0.859,
+          "ci_high": 1.5,
+          "p": 0.37423
+        },
+        "se_interaction_model_based": 0.0963,
+        "se_interaction_robust": 0.1423,
+        "e_value_rhr": {
+          "e_point": 1.33,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 7465
+      },
+      "mss_only_excl_msih": {
+        "n_total": 7170,
+        "events_total": 3477,
+        "n_ici": 1049,
+        "events_ici": 723,
+        "n_non_ici": 6121,
+        "events_non_ici": 2754,
+        "hr_ici": {
+          "log_hr": -0.1053,
+          "se": 0.0845,
+          "hr": 0.9,
+          "ci_low": 0.763,
+          "ci_high": 1.062,
+          "p": 0.21282
+        },
+        "hr_non_ici": {
+          "log_hr": 0.0638,
+          "se": 0.1058,
+          "hr": 1.066,
+          "ci_low": 0.866,
+          "ci_high": 1.311,
+          "p": 0.54665
+        },
+        "rhr_interaction": {
+          "log_hr": -0.169,
+          "se": 0.1226,
+          "hr": 0.844,
+          "ci_low": 0.664,
+          "ci_high": 1.074,
+          "p": 0.16813
+        },
+        "se_interaction_model_based": 0.0831,
+        "se_interaction_robust": 0.1226,
+        "e_value_rhr": {
+          "e_point": 1.4,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 7170
+      },
+      "mono_ici_vs_non_ici": {
+        "n_total": 6698,
+        "events_total": 3885,
+        "n_ici": 683,
+        "events_ici": 428,
+        "n_non_ici": 6015,
+        "events_non_ici": 3457,
+        "hr_ici": {
+          "log_hr": -0.0725,
+          "se": 0.1162,
+          "hr": 0.93,
+          "ci_low": 0.741,
+          "ci_high": 1.168,
+          "p": 0.5324
+        },
+        "hr_non_ici": {
+          "log_hr": -0.0604,
+          "se": 0.0941,
+          "hr": 0.941,
+          "ci_low": 0.783,
+          "ci_high": 1.132,
+          "p": 0.52092
+        },
+        "rhr_interaction": {
+          "log_hr": -0.0122,
+          "se": 0.1319,
+          "hr": 0.988,
+          "ci_low": 0.763,
+          "ci_high": 1.279,
+          "p": 0.92658
+        },
+        "se_interaction_model_based": 0.1034,
+        "se_interaction_robust": 0.1319,
+        "e_value_rhr": {
+          "e_point": 1.08,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 6698
+      },
+      "combo_ici_vs_non_ici": {
+        "n_total": 4961,
+        "events_total": 2506,
+        "n_ici": 417,
+        "events_ici": 306,
+        "n_non_ici": 4544,
+        "events_non_ici": 2200,
+        "hr_ici": {
+          "log_hr": -0.0511,
+          "se": 0.1215,
+          "hr": 0.95,
+          "ci_low": 0.749,
+          "ci_high": 1.206,
+          "p": 0.67389
+        },
+        "hr_non_ici": {
+          "log_hr": -0.1372,
+          "se": 0.1122,
+          "hr": 0.872,
+          "ci_low": 0.7,
+          "ci_high": 1.086,
+          "p": 0.22136
+        },
+        "rhr_interaction": {
+          "log_hr": 0.0861,
+          "se": 0.1597,
+          "hr": 1.09,
+          "ci_low": 0.797,
+          "ci_high": 1.49,
+          "p": 0.58982
+        },
+        "se_interaction_model_based": 0.1247,
+        "se_interaction_robust": 0.1597,
+        "e_value_rhr": {
+          "e_point": 1.26,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 4961
+      },
+      "ancestry_eur": {
+        "n_total": 5205,
+        "events_total": 3109,
+        "n_ici": 886,
+        "events_ici": 605,
+        "n_non_ici": 4319,
+        "events_non_ici": 2504,
+        "hr_ici": {
+          "log_hr": -0.1012,
+          "se": 0.1005,
+          "hr": 0.904,
+          "ci_low": 0.742,
+          "ci_high": 1.101,
+          "p": 0.31398
+        },
+        "hr_non_ici": {
+          "log_hr": -0.0779,
+          "se": 0.0998,
+          "hr": 0.925,
+          "ci_low": 0.761,
+          "ci_high": 1.125,
+          "p": 0.43481
+        },
+        "rhr_interaction": {
+          "log_hr": -0.0233,
+          "se": 0.1241,
+          "hr": 0.977,
+          "ci_low": 0.766,
+          "ci_high": 1.246,
+          "p": 0.85096
+        },
+        "se_interaction_model_based": 0.0936,
+        "se_interaction_robust": 0.1241,
+        "e_value_rhr": {
+          "e_point": 1.12,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 5205
+      },
+      "ancestry_eas": null,
+      "ancestry_afr": null,
+      "ipcw_crossover_line1": {
+        "n_total": 2531,
+        "events_total": 1017,
+        "n_ici": 459,
+        "events_ici": 306,
+        "n_non_ici": 2072,
+        "events_non_ici": 711,
+        "hr_ici": {
+          "log_hr": -0.0072,
+          "se": 0.1205,
+          "hr": 0.993,
+          "ci_low": 0.784,
+          "ci_high": 1.257,
+          "p": 0.95236
+        },
+        "hr_non_ici": {
+          "log_hr": -0.2183,
+          "se": 0.1252,
+          "hr": 0.804,
+          "ci_low": 0.629,
+          "ci_high": 1.028,
+          "p": 0.08137
+        },
+        "rhr_interaction": {
+          "log_hr": 0.2111,
+          "se": 0.1698,
+          "hr": 1.235,
+          "ci_low": 0.885,
+          "ci_high": 1.723,
+          "p": 0.21393
+        },
+        "se_interaction_model_based": 0.1449,
+        "se_interaction_robust": 0.1698,
+        "e_value_rhr": {
+          "e_point": 1.46,
+          "e_ci": 1.0
+        }
+      },
+      "legacy_asymmetric_index": {
+        "n_total": 13881,
+        "events_total": 7163,
+        "n_ici": 2093,
+        "events_ici": 1483,
+        "n_non_ici": 11788,
+        "events_non_ici": 5680,
+        "hr_ici": {
+          "log_hr": -0.0657,
+          "se": 0.0507,
+          "hr": 0.936,
+          "ci_low": 0.848,
+          "ci_high": 1.034,
+          "p": 0.1953
+        },
+        "hr_non_ici": {
+          "log_hr": 0.0152,
+          "se": 0.0427,
+          "hr": 1.015,
+          "ci_low": 0.934,
+          "ci_high": 1.104,
+          "p": 0.72254
+        },
+        "rhr_interaction": {
+          "log_hr": -0.0808,
+          "se": 0.0654,
+          "hr": 0.922,
+          "ci_low": 0.811,
+          "ci_high": 1.048,
+          "p": 0.21641
+        },
+        "se_interaction_model_based": 0.0597,
+        "se_interaction_robust": 0.0654,
+        "e_value_rhr": {
+          "e_point": 1.25,
+          "e_ci": 1.0
+        }
+      }
+    }
+  },
+  "purity_quartile_sensitivity": {
+    "purity_lt020": {
+      "n": 1443,
+      "loh_prev_pct": 27.06,
+      "cox": null
+    },
+    "purity_020_030": {
+      "n": 3939,
+      "loh_prev_pct": 38.12,
+      "cox": null
+    },
+    "purity_030_050": {
+      "n": 6616,
+      "loh_prev_pct": 36.32,
+      "cox": {
+        "n_total": 2326,
+        "events_total": 1288,
+        "n_ici": 378,
+        "events_ici": 245,
+        "n_non_ici": 1948,
+        "events_non_ici": 1043,
+        "hr_ici": {
+          "log_hr": -0.0018,
+          "se": 0.1535,
+          "hr": 0.998,
+          "ci_low": 0.739,
+          "ci_high": 1.349,
+          "p": 0.99085
+        },
+        "hr_non_ici": {
+          "log_hr": 0.0202,
+          "se": 0.1286,
+          "hr": 1.02,
+          "ci_low": 0.793,
+          "ci_high": 1.313,
+          "p": 0.87496
+        },
+        "rhr_interaction": {
+          "log_hr": -0.022,
+          "se": 0.1834,
+          "hr": 0.978,
+          "ci_low": 0.683,
+          "ci_high": 1.401,
+          "p": 0.90449
+        },
+        "se_interaction_model_based": 0.1437,
+        "se_interaction_robust": 0.1834,
+        "e_value_rhr": {
+          "e_point": 1.12,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 2326
+      }
+    },
+    "purity_ge050": {
+      "n": 5989,
+      "loh_prev_pct": 28.1,
+      "cox": {
+        "n_total": 1389,
+        "events_total": 918,
+        "n_ici": 310,
+        "events_ici": 234,
+        "n_non_ici": 1079,
+        "events_non_ici": 684,
+        "hr_ici": {
+          "log_hr": 0.1565,
+          "se": 0.1416,
+          "hr": 1.169,
+          "ci_low": 0.886,
+          "ci_high": 1.543,
+          "p": 0.26909
+        },
+        "hr_non_ici": {
+          "log_hr": -0.1111,
+          "se": 0.1789,
+          "hr": 0.895,
+          "ci_low": 0.63,
+          "ci_high": 1.271,
+          "p": 0.53461
+        },
+        "rhr_interaction": {
+          "log_hr": 0.2675,
+          "se": 0.215,
+          "hr": 1.307,
+          "ci_low": 0.857,
+          "ci_high": 1.992,
+          "p": 0.21334
+        },
+        "se_interaction_model_based": 0.1662,
+        "se_interaction_robust": 0.215,
+        "e_value_rhr": {
+          "e_point": 1.55,
+          "e_ci": 1.0
+        },
+        "n_rows_weighted": 1389
+      }
+    }
+  },
+  "incremental_clinical_utility_ici": {
+    "n_ici_complete": 976,
+    "events_ici_complete": 648,
+    "n_nsclc_ici_complete": 847,
+    "events_nsclc_ici_complete": 588,
+    "n_evaluable_24m": 887,
+    "n_excluded_early_censor_before_24m": 89,
+    "km_24m_mortality_rate": 0.572,
+    "events_24m": 533,
+    "c_index_base_cv5": 0.6417,
+    "c_index_plus_hla_cv5": 0.6387,
+    "c_index_plus_hla_aneup_cv5": 0.6402,
+    "delta_c_hla": -0.003,
+    "delta_c_full": -0.0015,
+    "nsclc_c_index_base_cv5": 0.6169,
+    "nsclc_c_index_plus_hla_cv5": 0.6163,
+    "nsclc_c_index_plus_hla_aneup_cv5": 0.6164,
+    "nsclc_delta_c_hla": -0.0005,
+    "cal_slope_base": 0.998,
+    "cal_slope_plus_hla": 0.958,
+    "cal_slope_plus_full": 0.958,
+    "nri_24m_plus_hla": {
+      "total": -0.094,
+      "events": -0.0488,
+      "nonevents": -0.0452,
+      "method": "IPCW-adjusted"
+    },
+    "nri_24m_plus_full": {
+      "total": 0.1414,
+      "events": 0.051,
+      "nonevents": 0.0904,
+      "method": "IPCW-adjusted"
+    },
+    "dca_method": "Kaplan-Meier survival-adjusted net benefit (Vickers 2008) across 100% of ICI patients",
+    "dca_grid": [
+      {
+        "threshold": 0.15,
+        "nb_treat_all": 0.4964,
+        "nb_treat_none": 0.0,
+        "nb_base": 0.499,
+        "nb_plus_hla": 0.4985,
+        "nb_plus_hla_aneup": 0.4994
+      },
+      {
+        "threshold": 0.2,
+        "nb_treat_all": 0.465,
+        "nb_treat_none": 0.0,
+        "nb_base": 0.4724,
+        "nb_plus_hla": 0.4721,
+        "nb_plus_hla_aneup": 0.4724
+      },
+      {
+        "threshold": 0.25,
+        "nb_treat_all": 0.4293,
+        "nb_treat_none": 0.0,
+        "nb_base": 0.4413,
+        "nb_plus_hla": 0.4409,
+        "nb_plus_hla_aneup": 0.4402
+      },
+      {
+        "threshold": 0.3,
+        "nb_treat_all": 0.3885,
+        "nb_treat_none": 0.0,
+        "nb_base": 0.4052,
+        "nb_plus_hla": 0.4057,
+        "nb_plus_hla_aneup": 0.4047
+      },
+      {
+        "threshold": 0.35,
+        "nb_treat_all": 0.3415,
+        "nb_treat_none": 0.0,
+        "nb_base": 0.362,
+        "nb_plus_hla": 0.3667,
+        "nb_plus_hla_aneup": 0.3676
+      },
+      {
+        "threshold": 0.4,
+        "nb_treat_all": 0.2866,
+        "nb_treat_none": 0.0,
+        "nb_base": 0.3332,
+        "nb_plus_hla": 0.3259,
+        "nb_plus_hla_aneup": 0.3241
+      },
+      {
+        "threshold": 0.45,
+        "nb_treat_all": 0.2218,
+        "nb_treat_none": 0.0,
+        "nb_base": 0.2811,
+        "nb_plus_hla": 0.2853,
+        "nb_plus_hla_aneup": 0.2869
+      },
+      {
+        "threshold": 0.5,
+        "nb_treat_all": 0.144,
+        "nb_treat_none": 0.0,
+        "nb_base": 0.2279,
+        "nb_plus_hla": 0.2287,
+        "nb_plus_hla_aneup": 0.2266
+      },
+      {
+        "threshold": 0.55,
+        "nb_treat_all": 0.0488,
+        "nb_treat_none": 0.0,
+        "nb_base": 0.1786,
+        "nb_plus_hla": 0.1608,
+        "nb_plus_hla_aneup": 0.1612
+      },
+      {
+        "threshold": 0.6,
+        "nb_treat_all": -0.0701,
+        "nb_treat_none": 0.0,
+        "nb_base": 0.1155,
+        "nb_plus_hla": 0.1245,
+        "nb_plus_hla_aneup": 0.1182
+      },
+      {
+        "threshold": 0.65,
+        "nb_treat_all": -0.2229,
+        "nb_treat_none": 0.0,
+        "nb_base": 0.0834,
+        "nb_plus_hla": 0.095,
+        "nb_plus_hla_aneup": 0.1083
+      },
+      {
+        "threshold": 0.7,
+        "nb_treat_all": -0.4267,
+        "nb_treat_none": 0.0,
+        "nb_base": 0.0745,
+        "nb_plus_hla": 0.0714,
+        "nb_plus_hla_aneup": 0.0705
+      }
+    ]
+  },
+  "external_non_msk_validation": {
+    "checkmate_rct": {
+      "nivo_vs_eve_overall_hr": 0.75,
+      "hom_any_os_unadj": {
+        "n_total": 382,
+        "events_total": 297,
+        "n_ici": 189,
+        "events_ici": 139,
+        "n_non_ici": 193,
+        "events_non_ici": 158,
+        "hr_ici": {
+          "log_hr": -0.0306,
+          "se": 0.192,
+          "hr": 0.97,
+          "ci_low": 0.666,
+          "ci_high": 1.413,
+          "p": 0.8733
+        },
+        "hr_non_ici": {
+          "log_hr": 0.2541,
+          "se": 0.1802,
+          "hr": 1.289,
+          "ci_low": 0.906,
+          "ci_high": 1.835,
+          "p": 0.1586
+        },
+        "rhr_interaction": {
+          "log_hr": -0.2847,
+          "se": 0.2596,
+          "hr": 0.752,
+          "ci_low": 0.452,
+          "ci_high": 1.251,
+          "p": 0.27276
+        },
+        "se_interaction_model_based": 0.266,
+        "se_interaction_robust": 0.2596,
+        "e_value_rhr": {
+          "e_point": 1.57,
+          "e_ci": 1.0
+        }
+      },
+      "hom_any_os_adj": {
+        "n_total": 346,
+        "events_total": 271,
+        "n_ici": 178,
+        "events_ici": 131,
+        "n_non_ici": 168,
+        "events_non_ici": 140,
+        "hr_ici": {
+          "log_hr": -0.1523,
+          "se": 0.2169,
+          "hr": 0.859,
+          "ci_low": 0.561,
+          "ci_high": 1.314,
+          "p": 0.48253
+        },
+        "hr_non_ici": {
+          "log_hr": 0.221,
+          "se": 0.1842,
+          "hr": 1.247,
+          "ci_low": 0.869,
+          "ci_high": 1.79,
+          "p": 0.23038
+        },
+        "rhr_interaction": {
+          "log_hr": -0.3733,
+          "se": 0.2827,
+          "hr": 0.688,
+          "ci_low": 0.396,
+          "ci_high": 1.198,
+          "p": 0.18672
+        },
+        "se_interaction_model_based": 0.2869,
+        "se_interaction_robust": 0.2827,
+        "e_value_rhr": {
+          "e_point": 1.7,
+          "e_ci": 1.0
+        }
+      },
+      "hom_any_pfs_unadj": {
+        "n_total": 382,
+        "events_total": 327,
+        "n_ici": 189,
+        "events_ici": 160,
+        "n_non_ici": 193,
+        "events_non_ici": 167,
+        "hr_ici": {
+          "log_hr": -0.2565,
+          "se": 0.2082,
+          "hr": 0.774,
+          "ci_low": 0.514,
+          "ci_high": 1.164,
+          "p": 0.21798
+        },
+        "hr_non_ici": {
+          "log_hr": 0.203,
+          "se": 0.1545,
+          "hr": 1.225,
+          "ci_low": 0.905,
+          "ci_high": 1.658,
+          "p": 0.18887
+        },
+        "rhr_interaction": {
+          "log_hr": -0.4595,
+          "se": 0.255,
+          "hr": 0.632,
+          "ci_low": 0.383,
+          "ci_high": 1.041,
+          "p": 0.07151
+        },
+        "se_interaction_model_based": 0.2591,
+        "se_interaction_robust": 0.255,
+        "e_value_rhr": {
+          "e_point": 1.83,
+          "e_ci": 1.0
+        }
+      },
+      "del6p21_os_unadj": {
+        "n_total": 346,
+        "events_total": 271,
+        "n_ici": 178,
+        "events_ici": 131,
+        "n_non_ici": 168,
+        "events_non_ici": 140,
+        "hr_ici": {
+          "log_hr": -0.2568,
+          "se": 0.201,
+          "hr": 0.774,
+          "ci_low": 0.522,
+          "ci_high": 1.147,
+          "p": 0.20141
+        },
+        "hr_non_ici": {
+          "log_hr": -0.2285,
+          "se": 0.1737,
+          "hr": 0.796,
+          "ci_low": 0.566,
+          "ci_high": 1.118,
+          "p": 0.18822
+        },
+        "rhr_interaction": {
+          "log_hr": -0.0283,
+          "se": 0.2607,
+          "hr": 0.972,
+          "ci_low": 0.583,
+          "ci_high": 1.62,
+          "p": 0.91354
+        },
+        "se_interaction_model_based": 0.2764,
+        "se_interaction_robust": 0.2607,
+        "e_value_rhr": {
+          "e_point": 1.13,
+          "e_ci": 1.0
+        }
+      },
+      "del6p21_os_adj": {
+        "n_total": 346,
+        "events_total": 271,
+        "n_ici": 178,
+        "events_ici": 131,
+        "n_non_ici": 168,
+        "events_non_ici": 140,
+        "hr_ici": {
+          "log_hr": -0.2537,
+          "se": 0.1983,
+          "hr": 0.776,
+          "ci_low": 0.526,
+          "ci_high": 1.145,
+          "p": 0.20082
+        },
+        "hr_non_ici": {
+          "log_hr": -0.2221,
+          "se": 0.1746,
+          "hr": 0.801,
+          "ci_low": 0.569,
+          "ci_high": 1.128,
+          "p": 0.20341
+        },
+        "rhr_interaction": {
+          "log_hr": -0.0316,
+          "se": 0.2588,
+          "hr": 0.969,
+          "ci_low": 0.583,
+          "ci_high": 1.609,
+          "p": 0.90286
+        },
+        "se_interaction_model_based": 0.2768,
+        "se_interaction_robust": 0.2588,
+        "e_value_rhr": {
+          "e_point": 1.14,
+          "e_ci": 1.0
+        }
+      },
+      "del6p21_pfs_unadj": {
+        "n_total": 346,
+        "events_total": 295,
+        "n_ici": 178,
+        "events_ici": 152,
+        "n_non_ici": 168,
+        "events_non_ici": 143,
+        "hr_ici": {
+          "log_hr": -0.1063,
+          "se": 0.1728,
+          "hr": 0.899,
+          "ci_low": 0.641,
+          "ci_high": 1.262,
+          "p": 0.53853
+        },
+        "hr_non_ici": {
+          "log_hr": -0.0075,
+          "se": 0.1378,
+          "hr": 0.992,
+          "ci_low": 0.758,
+          "ci_high": 1.3,
+          "p": 0.95633
+        },
+        "rhr_interaction": {
+          "log_hr": -0.0987,
+          "se": 0.2176,
+          "hr": 0.906,
+          "ci_low": 0.591,
+          "ci_high": 1.388,
+          "p": 0.64995
+        },
+        "se_interaction_model_based": 0.2659,
+        "se_interaction_robust": 0.2176,
+        "e_value_rhr": {
+          "e_point": 1.28,
+          "e_ci": 1.0
+        }
+      },
+      "cohort_restriction": "CM-025 randomized nivolumab versus everolimus",
+      "nivo_outside_cm025": 203,
+      "del6p21_os_unadj_pooled_with_single_arm": {
+        "n_total": 417,
+        "events_total": 312,
+        "n_ici": 249,
+        "events_ici": 172,
+        "n_non_ici": 168,
+        "events_non_ici": 140,
+        "hr_ici": {
+          "log_hr": -0.1368,
+          "se": 0.1699,
+          "hr": 0.872,
+          "ci_low": 0.625,
+          "ci_high": 1.217,
+          "p": 0.42078
+        },
+        "hr_non_ici": {
+          "log_hr": -0.2265,
+          "se": 0.1721,
+          "hr": 0.797,
+          "ci_low": 0.569,
+          "ci_high": 1.117,
+          "p": 0.18814
+        },
+        "rhr_interaction": {
+          "log_hr": 0.0897,
+          "se": 0.2362,
+          "hr": 1.094,
+          "ci_low": 0.689,
+          "ci_high": 1.738,
+          "p": 0.70412
+        },
+        "se_interaction_model_based": 0.2521,
+        "se_interaction_robust": 0.2362,
+        "e_value_rhr": {
+          "e_point": 1.27,
+          "e_ci": 1.0
+        }
+      },
+      "hom_any_os_unadj_pooled_with_single_arm": {
+        "n_total": 454,
+        "events_total": 339,
+        "n_ici": 261,
+        "events_ici": 181,
+        "n_non_ici": 193,
+        "events_non_ici": 158,
+        "hr_ici": {
+          "log_hr": -0.0991,
+          "se": 0.1634,
+          "hr": 0.906,
+          "ci_low": 0.657,
+          "ci_high": 1.248,
+          "p": 0.54435
+        },
+        "hr_non_ici": {
+          "log_hr": 0.2527,
+          "se": 0.1802,
+          "hr": 1.287,
+          "ci_low": 0.904,
+          "ci_high": 1.833,
+          "p": 0.16085
+        },
+        "rhr_interaction": {
+          "log_hr": -0.3517,
+          "se": 0.2387,
+          "hr": 0.703,
+          "ci_low": 0.441,
+          "ci_high": 1.123,
+          "p": 0.14053
+        },
+        "se_interaction_model_based": 0.2447,
+        "se_interaction_robust": 0.2387,
+        "e_value_rhr": {
+          "e_point": 1.67,
+          "e_ci": 1.0
+        }
+      },
+      "cm009_010_nivo_only_del_os": {
+        "n": 71,
+        "events": 41,
+        "log_hr": 0.2144,
+        "se": 0.3214,
+        "hr": 1.239,
+        "ci_low": 0.66,
+        "ci_high": 2.326,
+        "p": 0.50471
+      },
+      "cm009_010_nivo_only_hom_os": {
+        "n": 72,
+        "events": 42,
+        "log_hr": -0.2459,
+        "se": 0.3234,
+        "hr": 0.782,
+        "ci_low": 0.415,
+        "ci_high": 1.474,
+        "p": 0.44706
+      },
+      "rmst_24_del6p21": {
+        "tau": 24.0,
+        "cells": {
+          "nivo_pos": {
+            "rmst": 18.433,
+            "se": 1.062,
+            "tau": 24.0,
+            "n": 47,
+            "events": 32,
+            "ci_low": 16.351,
+            "ci_high": 20.514
+          },
+          "nivo_neg": {
+            "rmst": 17.4,
+            "se": 0.66,
+            "tau": 24.0,
+            "n": 131,
+            "events": 99,
+            "ci_low": 16.106,
+            "ci_high": 18.694
+          },
+          "eve_pos": {
+            "rmst": 17.944,
+            "se": 1.181,
+            "tau": 24.0,
+            "n": 40,
+            "events": 34,
+            "ci_low": 15.63,
+            "ci_high": 20.258
+          },
+          "eve_neg": {
+            "rmst": 15.051,
+            "se": 0.761,
+            "tau": 24.0,
+            "n": 128,
+            "events": 106,
+            "ci_low": 13.561,
+            "ci_high": 16.542
+          }
+        },
+        "diff_nivo": 1.033,
+        "diff_eve": 2.893,
+        "interaction": -1.86,
+        "se": 1.881,
+        "ci_low": -5.546,
+        "ci_high": 1.826,
+        "p": 0.32269
+      },
+      "rmst_24_homozygosity": {
+        "tau": 24.0,
+        "cells": {
+          "nivo_pos": {
+            "rmst": 18.206,
+            "se": 1.094,
+            "tau": 24.0,
+            "n": 42,
+            "events": 32,
+            "ci_low": 16.062,
+            "ci_high": 20.349
+          },
+          "nivo_neg": {
+            "rmst": 17.866,
+            "se": 0.615,
+            "tau": 24.0,
+            "n": 147,
+            "events": 107,
+            "ci_low": 16.66,
+            "ci_high": 19.072
+          },
+          "eve_pos": {
+            "rmst": 14.798,
+            "se": 1.254,
+            "tau": 24.0,
+            "n": 46,
+            "events": 41,
+            "ci_low": 12.34,
+            "ci_high": 17.255
+          },
+          "eve_neg": {
+            "rmst": 16.189,
+            "se": 0.703,
+            "tau": 24.0,
+            "n": 147,
+            "events": 117,
+            "ci_low": 14.81,
+            "ci_high": 17.567
+          }
+        },
+        "diff_nivo": 0.34,
+        "diff_eve": -1.391,
+        "interaction": 1.731,
+        "se": 1.908,
+        "ci_low": -2.009,
+        "ci_high": 5.471,
+        "p": 0.36437
+      }
+    },
+    "non_msk_4digit_hed_ici_pool": {
+      "cohorts": {
+        "DFCI_Melanoma_VanAllen_skcm_dfci_2015": {
+          "hed_z": {
+            "n": 110,
+            "events": 83,
+            "log_hr": -0.0724,
+            "se": 0.1072,
+            "hr": 0.93,
+            "ci_low": 0.754,
+            "ci_high": 1.148,
+            "p": 0.49948
+          },
+          "hed_z_unadj": {
+            "n": 110,
+            "events": 83,
+            "log_hr": -0.0893,
+            "se": 0.1061,
+            "hr": 0.915,
+            "ci_low": 0.743,
+            "ci_high": 1.126,
+            "p": 0.40015
+          },
+          "hom": {
+            "n": 110,
+            "events": 83,
+            "log_hr": -0.0064,
+            "se": 0.2674,
+            "hr": 0.994,
+            "ci_low": 0.588,
+            "ci_high": 1.678,
+            "p": 0.98098
+          },
+          "hom_unadj": {
+            "n": 110,
+            "events": 83,
+            "log_hr": -0.0021,
+            "se": 0.2639,
+            "hr": 0.998,
+            "ci_low": 0.595,
+            "ci_high": 1.674,
+            "p": 0.9937
+          }
+        },
+        "Columbia_NSCLC_Rizvi_CUMC": {
+          "hed_z": {
+            "n": 66,
+            "events": 19,
+            "log_hr": -0.3354,
+            "se": 0.2217,
+            "hr": 0.715,
+            "ci_low": 0.463,
+            "ci_high": 1.104,
+            "p": 0.13028
+          },
+          "hed_z_unadj": {
+            "n": 66,
+            "events": 19,
+            "log_hr": -0.3354,
+            "se": 0.2217,
+            "hr": 0.715,
+            "ci_low": 0.463,
+            "ci_high": 1.104,
+            "p": 0.13028
+          },
+          "hom": {
+            "n": 66,
+            "events": 19,
+            "log_hr": 0.3776,
+            "se": 0.5003,
+            "hr": 1.459,
+            "ci_low": 0.547,
+            "ci_high": 3.889,
+            "p": 0.45039
+          },
+          "hom_unadj": {
+            "n": 66,
+            "events": 19,
+            "log_hr": 0.3776,
+            "se": 0.5003,
+            "hr": 1.459,
+            "ci_low": 0.547,
+            "ci_high": 3.889,
+            "p": 0.45039
+          }
+        },
+        "UCLA_Melanoma_mel_ucla_2016": {
+          "hed_z": {
+            "n": 37,
+            "events": 19,
+            "log_hr": -0.0965,
+            "se": 0.2099,
+            "hr": 0.908,
+            "ci_low": 0.602,
+            "ci_high": 1.37,
+            "p": 0.64547
+          },
+          "hed_z_unadj": {
+            "n": 37,
+            "events": 19,
+            "log_hr": -0.1687,
+            "se": 0.193,
+            "hr": 0.845,
+            "ci_low": 0.579,
+            "ci_high": 1.233,
+            "p": 0.38212
+          },
+          "hom": {
+            "n": 37,
+            "events": 19,
+            "log_hr": 1.065,
+            "se": 0.5494,
+            "hr": 2.901,
+            "ci_low": 0.988,
+            "ci_high": 8.515,
+            "p": 0.05257
+          },
+          "hom_unadj": {
+            "n": 37,
+            "events": 19,
+            "log_hr": 1.1734,
+            "se": 0.5193,
+            "hr": 3.233,
+            "ci_low": 1.168,
+            "ci_high": 8.947,
+            "p": 0.02386
+          }
+        }
+      },
+      "meta_hed_z": {
+        "k": 3,
+        "log_hr": -0.1177,
+        "se": 0.0877,
+        "hr": 0.889,
+        "ci_low": 0.749,
+        "ci_high": 1.056,
+        "p": 0.17932,
+        "i2_pct": 0.0,
+        "tau2": 0.0,
+        "q_p": 0.5619
+      },
+      "meta_homozygous": {
+        "k": 3,
+        "log_hr": 0.3352,
+        "se": 0.3047,
+        "hr": 1.398,
+        "ci_low": 0.77,
+        "ci_high": 2.541,
+        "p": 0.27128,
+        "i2_pct": 37.1,
+        "tau2": 0.1087,
+        "q_p": 0.2041
+      }
+    },
+    "liu_2019_dfci_melanoma_loh": {
+      "n_matched": 111,
+      "loh_any_n": 50,
+      "loh_any_pct": 45.0,
+      "cox_unadj": {
+        "n": 111,
+        "events": 57,
+        "log_hr": -0.1633,
+        "se": 0.2651,
+        "hr": 0.849,
+        "ci_low": 0.505,
+        "ci_high": 1.428,
+        "p": 0.53797
+      },
+      "cox_adj": {
+        "n": 111,
+        "events": 57,
+        "log_hr": -0.0788,
+        "se": 0.2649,
+        "hr": 0.924,
+        "ci_low": 0.55,
+        "ci_high": 1.553,
+        "p": 0.76607
+      }
+    },
+    "nci_sherlock_lung_non_ici": {
+      "n_total": 232,
+      "loh_yes_n": 12,
+      "loh_no_n": 0,
+      "loh_missing_n": 220,
+      "estimable": false,
+      "cox_unadj": null,
+      "cox_adj": null
+    },
+    "tcga_pancan_open_tier_6p21": {
+      "n_studies": 32,
+      "n_with_6p21_cna": 10708,
+      "del_6p21_prev_pct": 13.35,
+      "cox_unadj_strat": {
+        "n": 10509,
+        "events": 3421,
+        "log_hr": 0.1941,
+        "se": 0.0465,
+        "hr": 1.214,
+        "ci_low": 1.108,
+        "ci_high": 1.33,
+        "p": 3e-05
+      },
+      "cox_age_sex_tmb_strat": {
+        "n": 9514,
+        "events": 2813,
+        "log_hr": 0.2128,
+        "se": 0.0493,
+        "hr": 1.237,
+        "ci_low": 1.123,
+        "ci_high": 1.363,
+        "p": 2e-05
+      },
+      "cox_aneuploidy_adj_strat": {
+        "n": 9289,
+        "events": 2753,
+        "log_hr": 0.181,
+        "se": 0.0508,
+        "hr": 1.198,
+        "ci_low": 1.085,
+        "ci_high": 1.324,
+        "p": 0.00036
+      },
+      "n_cancers_individually_modeled": 21
+    }
+  }
+}
